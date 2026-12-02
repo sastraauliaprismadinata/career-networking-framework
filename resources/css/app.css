@@ -7,3 +7,65 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+/* UNAIR Talent IT - warna kustom di atas AdminLTE 4 */
+
+:root {
+    --unair-cyan: #00FFFF;
+    --unair-navy: #0B1F33;
+    --unair-active: #0A5C7A;
+    --unair-bg: #F4F7F9;
+}
+
+/* Latar halaman */
+body {
+    background-color: var(--unair-bg);
+}
+
+/* Navbar */
+.app-header {
+    background-color: var(--unair-cyan);
+    border-bottom: 1px solid rgba(11, 31, 51, .15);
+}
+.app-header .nav-link,
+.app-header .navbar-text {
+    color: var(--unair-navy);
+}
+
+/* Sidebar */
+.app-sidebar {
+    background-color: var(--unair-cyan);
+}
+.app-sidebar .sidebar-brand {
+    border-bottom: 1px solid rgba(11, 31, 51, .15);
+}
+.app-sidebar .brand-link,
+.app-sidebar .brand-text {
+    color: var(--unair-navy);
+    font-weight: 600;
+}
+.app-sidebar .nav-link,
+.app-sidebar .nav-icon {
+    color: var(--unair-navy);
+}
+.app-sidebar .nav-link:hover {
+    background-color: rgba(11, 31, 51, .1);
+}
+
+/* Menu aktif: biru gelap, teks putih */
+.app-sidebar .nav-link.active,
+.app-sidebar .nav-link.active .nav-icon {
+    background-color: var(--unair-active);
+    color: #fff;
+}
+
+/* Card putih */
+.card {
+    background-color: #fff;
+}
+
+/* Header card pada halaman guest (login, register) */
+.guest-card-header {
+    background-color: var(--unair-cyan);
+    color: var(--unair-navy);
+    font-weight: 600;
+}
