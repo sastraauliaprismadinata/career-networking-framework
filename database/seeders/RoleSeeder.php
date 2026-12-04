@@ -26,7 +26,7 @@ class RoleSeeder extends Seeder
 
             [
                 'nama_role' => 'Student',
-                'deskripsi' => 'Mahasiswa UNAIR'
+                'deskripsi' => 'Mahasiswa'
             ],
         ];
 
