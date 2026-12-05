@@ -9,7 +9,7 @@
     ][$role] ?? '/';
 @endphp
 
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+<aside class="app-sidebar shadow">
 
     <div class="sidebar-brand">
         <a href="{{ $dashboardUrl }}" class="brand-link">
