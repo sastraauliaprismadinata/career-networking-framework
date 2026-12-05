@@ -3,7 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\HrApprovalController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -14,7 +14,6 @@ Akses:admin, hr SAJA*/
 Route::middleware(['auth', 'role:admin,hr'])->group(function () {
     Route::get('/reports', [LaporanController::class, 'index'])->name('laporan.index');
 });
-
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
@@ -41,3 +40,20 @@ Route::middleware('auth')->group(function () {
         ->middleware(['auth', 'account.active'])
         ->name('auth.home');
 });
+
+Route::middleware(['auth', 'account.active', 'role:Admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/hr-approvals', [HrApprovalController::class, 'index'])
+            ->name('hr-approvals.index');
+        Route::get('/hr-approvals/{id}', [HrApprovalController::class, 'show'])
+            ->whereNumber('id')
+            ->name('hr-approvals.show');
+        Route::post('/hr-approvals/{id}/approve', [HrApprovalController::class, 'approve'])
+            ->whereNumber('id')
+            ->name('hr-approvals.approve');
+        Route::post('/hr-approvals/{id}/reject', [HrApprovalController::class, 'reject'])
+            ->whereNumber('id')
+            ->name('hr-approvals.reject');
+    });
