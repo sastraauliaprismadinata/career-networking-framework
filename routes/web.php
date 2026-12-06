@@ -7,6 +7,8 @@ use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Student\SkillSuggestionController;
 use App\Http\Controllers\Admin\SkillSuggestionReviewController;
+use App\Http\Controllers\InterviewScheduleController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -121,3 +123,16 @@ Route::middleware(['auth', 'account.active', 'role:Student'])
 // M1 - Daftar Master Keahlian (Guest, Student, HR, dan Admin)
 Route::get('/skills', [SkillController::class, 'index'])
     ->name('skills.index');
+
+// Transaksi 4 - Route khusus Student (Lihat Undangan, Terima/Tolak, Ajukan Reschedule)
+Route::middleware(['auth', 'role:student'])->group(function () {
+    Route::get('/student/invitations', [InterviewScheduleController::class, 'studentInvitations'])->name('student.invitations');
+    Route::post('/invitations/{id}/respond', [InterviewScheduleController::class, 'respondInvitation'])->name('invitations.respond');
+    Route::post('/invitations/{id}/reschedule', [InterviewScheduleController::class, 'requestReschedule'])->name('invitations.reschedule');
+});
+
+// Transaksi 4 - Route khusus HR (Tinjau Pengajuan Reschedule)
+Route::middleware(['auth', 'role:hr'])->group(function () {
+    Route::get('/hr/reschedules', [InterviewScheduleController::class, 'hrReschedules'])->name('hr.reschedules');
+    Route::post('/reschedules/{rescheduleId}/review', [InterviewScheduleController::class, 'reviewReschedule'])->name('reschedules.review');
+});
