@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\HrApprovalController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\HrApprovalController;
+use App\Http\Controllers\Student\SkillSuggestionController;
+use App\Http\Controllers\Admin\SkillSuggestionReviewController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,6 +48,7 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        // T1 Persetujuan Akun
         Route::get('/hr-approvals', [HrApprovalController::class, 'index'])
             ->name('hr-approvals.index');
         Route::get('/hr-approvals/{id}', [HrApprovalController::class, 'show'])
@@ -56,4 +60,64 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
         Route::post('/hr-approvals/{id}/reject', [HrApprovalController::class, 'reject'])
             ->whereNumber('id')
             ->name('hr-approvals.reject');
+
+        // M1 Keahliam
+        Route::get('/skills/create', [SkillController::class, 'create'])
+            ->name('skills.create');
+        Route::post('/skills', [SkillController::class, 'store'])
+            ->name('skills.store');
+        // M1 - Edit Keahlian
+        Route::get('/skills/{id}/edit', [SkillController::class, 'edit'])
+            ->whereNumber('id')
+            ->name('skills.edit');
+        // M1 - Update Keahlian
+        Route::put('/skills/{id}', [SkillController::class, 'update'])
+            ->whereNumber('id')
+            ->name('skills.update');
+        // M1 - Hapus Keahlian
+        Route::delete('/skills/{id}', [SkillController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('skills.destroy');
+        // Daftar usulan Pending
+        Route::get(
+            '/skill-suggestions',
+            [SkillSuggestionReviewController::class, 'index']
+        )->name('skill-suggestions.index');
+        // Approve usulan
+        Route::post(
+            '/skill-suggestions/{id}/approve',
+            [SkillSuggestionReviewController::class, 'approve']
+        )
+            ->whereNumber('id')
+            ->name('skill-suggestions.approve');
+        // Reject usulan
+        Route::post(
+            '/skill-suggestions/{id}/reject',
+            [SkillSuggestionReviewController::class, 'reject']
+        )
+            ->whereNumber('id')
+            ->name('skill-suggestions.reject');
     });
+
+// M1 - Usulan Skill oleh Student
+Route::middleware(['auth', 'account.active', 'role:Student'])
+    ->prefix('student')
+    ->name('student.')
+    ->group(function () {
+
+        Route::get(
+            '/skill-suggestions',
+            [SkillSuggestionController::class, 'index']
+        )
+            ->name('skill-suggestions.index');
+
+        Route::post(
+            '/skill-suggestions',
+            [SkillSuggestionController::class, 'store']
+        )
+            ->name('skill-suggestions.store');
+    });
+
+// M1 - Daftar Master Keahlian (Guest, Student, HR, dan Admin)
+Route::get('/skills', [SkillController::class, 'index'])
+    ->name('skills.index');
