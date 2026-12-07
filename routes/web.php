@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Student\SkillSuggestionController;
 use App\Http\Controllers\Admin\SkillSuggestionReviewController;
 use App\Http\Controllers\InterviewScheduleController;
+use App\Http\Controllers\SelectionResultController;
 
 
 Route::get('/', function () {
@@ -124,15 +125,39 @@ Route::middleware(['auth', 'account.active', 'role:Student'])
 Route::get('/skills', [SkillController::class, 'index'])
     ->name('skills.index');
 
-// Transaksi 4 - Route khusus Student (Lihat Undangan, Terima/Tolak, Ajukan Reschedule)
-Route::middleware(['auth', 'role:student'])->group(function () {
-    Route::get('/student/invitations', [InterviewScheduleController::class, 'studentInvitations'])->name('student.invitations');
-    Route::post('/invitations/{id}/respond', [InterviewScheduleController::class, 'respondInvitation'])->name('invitations.respond');
-    Route::post('/invitations/{id}/reschedule', [InterviewScheduleController::class, 'requestReschedule'])->name('invitations.reschedule');
+// Transaksi 4 & 5 - Route khusus Student
+Route::middleware(['auth', 'account.active', 'role:Student'])->group(function () {
+    // T4: Undangan Wawancara & Reschedule Maksimal 2x
+    Route::get('/student/invitations', [InterviewScheduleController::class, 'studentInvitations'])
+        ->name('student.invitations');
+    Route::post('/invitations/{id}/respond', [InterviewScheduleController::class, 'respondInvitation'])
+        ->whereNumber('id')
+        ->name('invitations.respond');
+    Route::post('/invitations/{id}/reschedule', [InterviewScheduleController::class, 'requestReschedule'])
+        ->whereNumber('id')
+        ->name('invitations.reschedule');
+
+    // T5: Hasil Seleksi & Pemilihan Satu Tawaran Magang
+    Route::get('/student/selections', [SelectionResultController::class, 'studentIndex'])
+        ->name('student.selections');
+    Route::post('/student/selections/{id}/accept', [SelectionResultController::class, 'acceptOffer'])
+        ->whereNumber('id')
+        ->name('student.selections.accept');
 });
 
-// Transaksi 4 - Route khusus HR (Tinjau Pengajuan Reschedule)
-Route::middleware(['auth', 'role:hr'])->group(function () {
-    Route::get('/hr/reschedules', [InterviewScheduleController::class, 'hrReschedules'])->name('hr.reschedules');
-    Route::post('/reschedules/{rescheduleId}/review', [InterviewScheduleController::class, 'reviewReschedule'])->name('reschedules.review');
+// Transaksi 4 & 5 - Route khusus HR
+Route::middleware(['auth', 'account.active', 'role:HR'])->group(function () {
+    // T4: Peninjauan Reschedule Wawancara
+    Route::get('/hr/reschedules', [InterviewScheduleController::class, 'hrReschedules'])
+        ->name('hr.reschedules');
+    Route::post('/reschedules/{rescheduleId}/review', [InterviewScheduleController::class, 'reviewReschedule'])
+        ->whereNumber('rescheduleId')
+        ->name('reschedules.review');
+
+    // T5: Pencatatan Hasil Akhir Seleksi
+    Route::get('/hr/selections', [SelectionResultController::class, 'hrIndex'])
+        ->name('hr.selections');
+    Route::post('/hr/selections/{id}/decide', [SelectionResultController::class, 'storeDecision'])
+        ->whereNumber('id')
+        ->name('hr.selections.decide');
 });
