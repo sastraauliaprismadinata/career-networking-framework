@@ -1,7 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\HrApprovalController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\SkillController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Student\SkillSuggestionController;
+use App\Http\Controllers\Admin\SkillSuggestionReviewController;
+use App\Http\Controllers\InterviewScheduleController;
+use App\Http\Controllers\SelectionResultController;
 
 
 Route::get('/', function () {
@@ -12,4 +19,145 @@ Route::get('/', function () {
 Akses:admin, hr SAJA*/
 Route::middleware(['auth', 'role:admin,hr'])->group(function () {
     Route::get('/reports', [LaporanController::class, 'index'])->name('laporan.index');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.submit');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.submit');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    // Halaman sementara untuk menguji login
+    Route::get('/auth-home', function () {
+        return view('auth.home');
+    })
+        ->middleware(['auth', 'account.active'])
+        ->name('auth.home');
+});
+
+Route::middleware(['auth', 'account.active', 'role:Admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        // T1 Persetujuan Akun
+        Route::get('/hr-approvals', [HrApprovalController::class, 'index'])
+            ->name('hr-approvals.index');
+        Route::get('/hr-approvals/{id}', [HrApprovalController::class, 'show'])
+            ->whereNumber('id')
+            ->name('hr-approvals.show');
+        Route::post('/hr-approvals/{id}/approve', [HrApprovalController::class, 'approve'])
+            ->whereNumber('id')
+            ->name('hr-approvals.approve');
+        Route::post('/hr-approvals/{id}/reject', [HrApprovalController::class, 'reject'])
+            ->whereNumber('id')
+            ->name('hr-approvals.reject');
+
+        // M1 Keahliam
+        Route::get('/skills/create', [SkillController::class, 'create'])
+            ->name('skills.create');
+        Route::post('/skills', [SkillController::class, 'store'])
+            ->name('skills.store');
+        // M1 - Edit Keahlian
+        Route::get('/skills/{id}/edit', [SkillController::class, 'edit'])
+            ->whereNumber('id')
+            ->name('skills.edit');
+        // M1 - Update Keahlian
+        Route::put('/skills/{id}', [SkillController::class, 'update'])
+            ->whereNumber('id')
+            ->name('skills.update');
+        // M1 - Hapus Keahlian
+        Route::delete('/skills/{id}', [SkillController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('skills.destroy');
+        // Daftar usulan Pending
+        Route::get(
+            '/skill-suggestions',
+            [SkillSuggestionReviewController::class, 'index']
+        )->name('skill-suggestions.index');
+        // Approve usulan
+        Route::post(
+            '/skill-suggestions/{id}/approve',
+            [SkillSuggestionReviewController::class, 'approve']
+        )
+            ->whereNumber('id')
+            ->name('skill-suggestions.approve');
+        // Reject usulan
+        Route::post(
+            '/skill-suggestions/{id}/reject',
+            [SkillSuggestionReviewController::class, 'reject']
+        )
+            ->whereNumber('id')
+            ->name('skill-suggestions.reject');
+    });
+
+// M1 - Usulan Skill oleh Student
+Route::middleware(['auth', 'account.active', 'role:Student'])
+    ->prefix('student')
+    ->name('student.')
+    ->group(function () {
+
+        Route::get(
+            '/skill-suggestions',
+            [SkillSuggestionController::class, 'index']
+        )
+            ->name('skill-suggestions.index');
+
+        Route::post(
+            '/skill-suggestions',
+            [SkillSuggestionController::class, 'store']
+        )
+            ->name('skill-suggestions.store');
+    });
+
+// M1 - Daftar Master Keahlian (Guest, Student, HR, dan Admin)
+Route::get('/skills', [SkillController::class, 'index'])
+    ->name('skills.index');
+
+// Transaksi 4 & 5 - Route khusus Student
+Route::middleware(['auth', 'account.active', 'role:Student'])->group(function () {
+    // T4: Undangan Wawancara & Reschedule Maksimal 2x
+    Route::get('/student/invitations', [InterviewScheduleController::class, 'studentInvitations'])
+        ->name('student.invitations');
+    Route::post('/invitations/{id}/respond', [InterviewScheduleController::class, 'respondInvitation'])
+        ->whereNumber('id')
+        ->name('invitations.respond');
+    Route::post('/invitations/{id}/reschedule', [InterviewScheduleController::class, 'requestReschedule'])
+        ->whereNumber('id')
+        ->name('invitations.reschedule');
+
+    // T5: Hasil Seleksi & Pemilihan Satu Tawaran Magang
+    Route::get('/student/selections', [SelectionResultController::class, 'studentIndex'])
+        ->name('student.selections');
+    Route::post('/student/selections/{id}/accept', [SelectionResultController::class, 'acceptOffer'])
+        ->whereNumber('id')
+        ->name('student.selections.accept');
+});
+
+// Transaksi 4 & 5 - Route khusus HR
+Route::middleware(['auth', 'account.active', 'role:HR'])->group(function () {
+    // T4: Peninjauan Reschedule Wawancara
+    Route::get('/hr/reschedules', [InterviewScheduleController::class, 'hrReschedules'])
+        ->name('hr.reschedules');
+    Route::post('/reschedules/{rescheduleId}/review', [InterviewScheduleController::class, 'reviewReschedule'])
+        ->whereNumber('rescheduleId')
+        ->name('reschedules.review');
+
+    // T5: Pencatatan Hasil Akhir Seleksi
+    Route::get('/hr/selections', [SelectionResultController::class, 'hrIndex'])
+        ->name('hr.selections');
+    Route::post('/hr/selections/{id}/decide', [SelectionResultController::class, 'storeDecision'])
+        ->whereNumber('id')
+        ->name('hr.selections.decide');
 });
