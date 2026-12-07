@@ -145,3 +145,16 @@ Route::middleware(['auth', 'account.active', 'role:HR'])->group(function () {
         ->whereNumber('id')
         ->name('hr.selections.decide');
 });
+
+// Kategori Pengalaman (Admin)
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('kategori-pengalaman', ExperienceCategoryController::class)
+        ->except(['show'])
+        ->parameters(['kategori-pengalaman' => 'kategori_pengalaman']);
+});
+
+// Portofolio (Mahasiswa)
+Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    Route::resource('portofolio', PortfolioController::class)
+        ->except(['show']);
+});
