@@ -1,24 +1,28 @@
 <?php
 
+use App\Http\Controllers\Admin\ExperienceCategoryController;
 use App\Http\Controllers\Admin\HrApprovalController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\SkillController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Student\SkillSuggestionController;
 use App\Http\Controllers\Admin\SkillSuggestionReviewController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InterviewScheduleController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\Mahasiswa\PortfolioController;
 use App\Http\Controllers\SelectionResultController;
-
+use App\Http\Controllers\SkillController;
+use App\Http\Controllers\Student\SkillSuggestionController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-/*Route LaporanController
-Akses:admin, hr SAJA*/
+/* Route LaporanController — Akses: admin, hr SAJA */
 Route::middleware(['auth', 'role:admin,hr'])->group(function () {
     Route::get('/reports', [LaporanController::class, 'index'])->name('laporan.index');
+});
+
+Route::get('/tes-layout', function () {
+    return view('tes-layout');
 });
 
 Route::middleware('guest')->group(function () {
@@ -64,40 +68,28 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
             ->whereNumber('id')
             ->name('hr-approvals.reject');
 
-        // M1 Keahliam
+        // M1 Keahlian
         Route::get('/skills/create', [SkillController::class, 'create'])
             ->name('skills.create');
         Route::post('/skills', [SkillController::class, 'store'])
             ->name('skills.store');
-        // M1 - Edit Keahlian
         Route::get('/skills/{id}/edit', [SkillController::class, 'edit'])
             ->whereNumber('id')
             ->name('skills.edit');
-        // M1 - Update Keahlian
         Route::put('/skills/{id}', [SkillController::class, 'update'])
             ->whereNumber('id')
             ->name('skills.update');
-        // M1 - Hapus Keahlian
         Route::delete('/skills/{id}', [SkillController::class, 'destroy'])
             ->whereNumber('id')
             ->name('skills.destroy');
+
         // Daftar usulan Pending
-        Route::get(
-            '/skill-suggestions',
-            [SkillSuggestionReviewController::class, 'index']
-        )->name('skill-suggestions.index');
-        // Approve usulan
-        Route::post(
-            '/skill-suggestions/{id}/approve',
-            [SkillSuggestionReviewController::class, 'approve']
-        )
+        Route::get('/skill-suggestions', [SkillSuggestionReviewController::class, 'index'])
+            ->name('skill-suggestions.index');
+        Route::post('/skill-suggestions/{id}/approve', [SkillSuggestionReviewController::class, 'approve'])
             ->whereNumber('id')
             ->name('skill-suggestions.approve');
-        // Reject usulan
-        Route::post(
-            '/skill-suggestions/{id}/reject',
-            [SkillSuggestionReviewController::class, 'reject']
-        )
+        Route::post('/skill-suggestions/{id}/reject', [SkillSuggestionReviewController::class, 'reject'])
             ->whereNumber('id')
             ->name('skill-suggestions.reject');
     });
@@ -107,17 +99,9 @@ Route::middleware(['auth', 'account.active', 'role:Student'])
     ->prefix('student')
     ->name('student.')
     ->group(function () {
-
-        Route::get(
-            '/skill-suggestions',
-            [SkillSuggestionController::class, 'index']
-        )
+        Route::get('/skill-suggestions', [SkillSuggestionController::class, 'index'])
             ->name('skill-suggestions.index');
-
-        Route::post(
-            '/skill-suggestions',
-            [SkillSuggestionController::class, 'store']
-        )
+        Route::post('/skill-suggestions', [SkillSuggestionController::class, 'store'])
             ->name('skill-suggestions.store');
     });
 
