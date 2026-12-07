@@ -29,3 +29,7 @@ Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::resource('portofolio', PortfolioController::class)
         ->except(['show']);
 });
+
+Route::get('/tes-layout', function () {
+    return view('tes-layout');
+});
