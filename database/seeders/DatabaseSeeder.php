@@ -20,7 +20,6 @@ class DatabaseSeeder extends Seeder
             SkillSeeder::class,
             ExperienceCategorySeeder::class,
             CompanySeeder::class,
-            DemoAccountSeeder::class,
-            PortofolioSeeder::class, ]);
+            DemoAccountSeeder::class,]);
     }
 }
