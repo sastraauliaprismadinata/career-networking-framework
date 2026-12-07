@@ -1,9 +1,5 @@
-{{--
-    SEMENTARA: cara membaca role belum final (menunggu Authentication & RBAC dari Person 3).
-    Ganti baris $role di bawah setelah auth jadi. Baris yang sama juga ada di sidebar.blade.php.
---}}
 @php
-    $role = 'admin'; // TODO: ganti dengan role user yang sedang login ('admin', 'hr', atau 'student')
+    $role = strtolower(Auth::user()?->role?->nama_role ?? '');
 
     $roleLabels = [
         'admin'   => 'ADMIN',
@@ -40,12 +36,14 @@
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="dropdown-item">
-                                <i class="bi bi-box-arrow-right me-2"></i>Logout
-                            </button>
-                        </form>
+                        @if (Route::has('logout'))
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="dropdown-item">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                </button>
+                            </form>
+                        @endif
                     </li>
                 </ul>
             </li>

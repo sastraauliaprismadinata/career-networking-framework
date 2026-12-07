@@ -1,12 +1,5 @@
-{{--
-    SEMENTARA: cara membaca role belum final (menunggu Authentication & RBAC dari Person 3).
-    Ganti baris $role di bawah setelah auth jadi. Baris yang sama juga ada di navbar.blade.php.
-
-    SEMENTARA: URL menu di bawah (admin/..., hr/..., mahasiswa/...) adalah placeholder.
-    Sesuaikan dengan route yang sebenarnya. Pola di request()->is() harus sama dengan URL di href.
---}}
 @php
-    $role = 'admin'; // TODO: ganti dengan role user yang sedang login ('admin', 'hr', atau 'student')
+    $role = strtolower(Auth::user()?->role?->nama_role ?? '');
 
     // Tujuan klik logo "UNAIR Talent IT" = dashboard milik role tersebut
     $dashboardUrl = [
