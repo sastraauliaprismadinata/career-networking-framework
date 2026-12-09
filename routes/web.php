@@ -17,6 +17,7 @@ use App\Http\Controllers\SkillController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\PortfolioController;
 use App\Http\Controllers\Student\SkillSuggestionController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -60,8 +61,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Setelah login, arahkan ke dashboard sesuai role
-    Route::get('/auth-home', function (Illuminate\Http\Request $request) {
-    $role = strtolower($request->user()?->role?->nama_role ?? '');
+    Route::get('/auth-home', function (Request $request) {
+        $role = strtolower($request->user()?->role?->nama_role ?? '');
+
         $target = [
             'admin'   => 'admin.dashboard',
             'hr'      => 'hr.dashboard',
