@@ -9,10 +9,10 @@
     --sage-500: #6C7A65;
     --sage-900: #2F3A33;
 
-    --lp-font-hero:  'Instrument Serif', Georgia, 'Times New Roman', serif;
-    --lp-font-title: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-    --lp-font-body:  'Libre Baskerville', Georgia, 'Times New Roman', serif;
-    --bs-body-font-family: var(--lp-font-body);
+    --lp-font-hero: 'Manrope', sans-serif;
+--lp-font-title: 'Manrope', sans-serif;
+--lp-font-body: 'Manrope', sans-serif;
+--bs-body-font-family: var(--lp-font-body);
 }
 
 html { scroll-behavior: smooth; }
@@ -387,4 +387,218 @@ body.landing .step .num {
 /* Ikon kartu fitur: gradasi sage */
 body.landing .feature .ico {
     background: linear-gradient(135deg, var(--sage-900), var(--sage-500));
+}
+/* =========================================================
+   COMPACT LAYOUT - LANDING PAGE
+   ========================================================= */
+
+/* Ukuran dasar */
+body.landing {
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+/* Navbar */
+.lp-nav {
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+}
+
+.lp-nav .navbar-brand {
+    font-size: 1.15rem;
+}
+
+.lp-nav .nav-link {
+    font-size: .9rem;
+    padding: .4rem .65rem;
+}
+
+/* Tombol */
+.btn-lp,
+.btn-lp-outline,
+.btn-lp-light {
+    padding: .5rem 1.1rem;
+    font-size: .85rem;
+}
+
+/* Hero */
+.hero {
+    padding: 2rem 0 2.5rem;
+}
+
+.eyebrow {
+    padding: .3rem .75rem;
+    font-size: .75rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    margin: .8rem 0 .7rem;
+}
+
+.hero .lead {
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+/* Mockup */
+.mock {
+    position: relative;
+    min-height: 360px;
+    margin-top: 0;
+}
+
+.mock-card {
+    padding: .8rem 1rem;
+    border-radius: .85rem;
+}
+
+.mock-card.m1 {
+    top: 0;
+    left: 20%;
+    right: auto;
+    width: 65%;
+}
+
+.mock-card.m2 {
+    top: 125px;
+    left: 20%;
+    right: auto;
+    width: 58%;
+}
+
+.mock-card.m3 {
+    top: 250px;
+    bottom: auto;
+    left: 20%;
+    right: auto;
+    width: 50%;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    font-size: .8rem;
+}
+
+.chip {
+    font-size: .68rem;
+    padding: .12rem .5rem;
+}
+
+/* Section */
+.section {
+    padding: 3rem 0;
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.section-sub {
+    font-size: .85rem;
+}
+
+/* Kartu fitur */
+.feature {
+    padding: 1.2rem;
+    border-radius: .85rem;
+}
+
+.feature .ico {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    margin-bottom: .75rem;
+}
+
+body.landing .feature h5,
+body.landing .step h6 {
+    font-size: 1.3rem;
+}
+
+/* Langkah */
+.step .num {
+    width: 52px;
+    height: 52px;
+    font-size: 1.3rem;
+    margin-bottom: .75rem;
+}
+
+.step p {
+    font-size: .82rem;
+}
+
+/* Role card */
+.role-card .head {
+    padding: 1rem 1.2rem;
+}
+
+.role-card .head i {
+    font-size: 1.3rem;
+}
+
+.role-card .head h5 {
+    font-size: 1.25rem;
+}
+
+.role-card ul {
+    padding: 1rem 1.2rem 1.2rem;
+}
+
+.role-card li {
+    padding: .25rem 0;
+}
+
+/* CTA */
+.cta {
+    padding: 2.5rem 1.2rem;
+    border-radius: 1.2rem;
+}
+
+body.landing .cta h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+/* Footer */
+.lp-footer {
+    padding: 1.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .hero {
+        padding: 2rem 0;
+    }
+
+    .mock {
+        min-height: 360px;
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .mock-card {
+        padding: .7rem;
+    }
+
+    .mock-card.m1 {
+        left: 5%;
+        width: 85%;
+    }
+
+    .mock-card.m2 {
+        left: 5%;
+        width: 78%;
+    }
+
+    .mock-card.m3 {
+        left: 5%;
+        width: 70%;
+    }
 }
