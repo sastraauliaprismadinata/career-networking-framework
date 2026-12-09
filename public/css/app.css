@@ -178,3 +178,225 @@ a:hover {
     border-color: var(--sage-500);
     color: #fff;
 }
+
+
+/* =========================================================
+   M1 - MASTER KEAHLIAN
+   Penyesuaian warna mengikuti tema Sage Green UNAIR Talent IT
+   ========================================================= */
+
+/* ===== CARD M1 ===== */
+
+.m1-page .card {
+    background-color: #fff;
+    color: var(--sage-900);
+    border: 1px solid var(--sage-100);
+    border-radius: 8px;
+}
+
+.m1-page .card-header {
+    background-color: var(--sage-50);
+    color: var(--sage-900);
+    border-bottom: 1px solid var(--sage-100);
+    padding: 16px;
+}
+
+.m1-page .card-body {
+    background-color: #fff;
+    color: var(--sage-900);
+}
+
+.m1-page .card-footer {
+    background-color: #fff;
+    border-top: 1px solid var(--sage-100);
+}
+
+/* ===== JUDUL DAN TEKS ===== */
+
+.m1-page h5,
+.m1-page h6 {
+    color: var(--sage-900);
+}
+
+.m1-page .text-muted,
+.m1-page .form-text,
+.m1-page .card-header small,
+.m1-page .card-header p {
+    color: #637267 !important;
+}
+
+/* ===== LABEL FORM ===== */
+
+.m1-page .form-label,
+.m1-page label {
+    color: var(--sage-900) !important;
+    font-weight: 600;
+}
+
+/* ===== INPUT, SELECT, TEXTAREA ===== */
+
+.m1-page .form-control,
+.m1-page .form-select {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border: 1px solid var(--sage-300) !important;
+    border-radius: 6px;
+}
+
+.m1-page .form-control::placeholder {
+    color: #7B897C !important;
+    opacity: 1;
+}
+
+.m1-page .form-control:focus,
+.m1-page .form-select:focus {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border-color: var(--sage-500) !important;
+    box-shadow: 0 0 0 .2rem rgba(108, 122, 101, .18) !important;
+}
+
+.m1-page .form-control.is-invalid {
+    border-color: #B65C55 !important;
+}
+
+.m1-page .invalid-feedback {
+    color: #A74742;
+}
+
+/* ===== TABEL M1 ===== */
+
+.m1-page .table {
+    --bs-table-color: var(--sage-900);
+    --bs-table-bg: #fff;
+    --bs-table-border-color: #D8E2D0;
+    --bs-table-striped-color: var(--sage-900);
+    --bs-table-striped-bg: #F3F6F1;
+    --bs-table-hover-color: var(--sage-900);
+    --bs-table-hover-bg: #E8EEE4;
+
+    color: var(--sage-900) !important;
+    border-color: var(--sage-100);
+}
+
+/* Header tabel */
+.m1-page .table thead th {
+    background-color: var(--sage-100) !important;
+    color: var(--sage-900) !important;
+    border-bottom: 1px solid var(--sage-300) !important;
+    box-shadow: none !important;
+    font-weight: 700;
+    padding: 12px;
+}
+
+/* Baris tabel */
+.m1-page .table tbody td {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border-color: #E3E9DF !important;
+    box-shadow: none !important;
+    padding: 12px;
+}
+
+/* Baris selang-seling */
+.m1-page .table tbody tr:nth-child(even) td {
+    background-color: #F3F6F1 !important;
+}
+
+/* Hover */
+.m1-page .table tbody tr:hover td {
+    background-color: #E8EEE4 !important;
+}
+
+/* ===== BADGE KATEGORI ===== */
+
+.m1-page .badge.text-bg-secondary {
+    background-color: #D8E2D0 !important;
+    color: var(--sage-900) !important;
+    border: 1px solid var(--sage-300);
+    font-weight: 600;
+}
+
+/* ===== BADGE STATUS ===== */
+
+/* Approved */
+.m1-page .badge.text-bg-success {
+    background-color: #DDEDE0 !important;
+    color: #28633D !important;
+    border: 1px solid #B5D5BC;
+}
+
+/* Pending */
+.m1-page .badge.text-bg-warning {
+    background-color: #FFF0CE !important;
+    color: #805B17 !important;
+    border: 1px solid #E8D49D;
+}
+
+/* Rejected */
+.m1-page .badge.text-bg-danger {
+    background-color: #F7DEDC !important;
+    color: #963F3A !important;
+    border: 1px solid #E7BBB7;
+}
+
+/* ===== TOMBOL EDIT ===== */
+
+.m1-page .btn-warning {
+    background-color: var(--sage-100);
+    border-color: var(--sage-300);
+    color: var(--sage-900);
+}
+
+.m1-page .btn-warning:hover {
+    background-color: var(--sage-300);
+    border-color: var(--sage-500);
+    color: var(--sage-900);
+}
+
+/* ===== TOMBOL HAPUS / REJECT ===== */
+
+.m1-page .btn-danger {
+    background-color: #AF5751;
+    border-color: #AF5751;
+    color: #fff;
+}
+
+.m1-page .btn-danger:hover {
+    background-color: #91433E;
+    border-color: #91433E;
+    color: #fff;
+}
+
+/* ===== TOMBOL KEMBALI / RESET ===== */
+
+.m1-page .btn-outline-secondary {
+    background-color: #fff;
+    border-color: var(--sage-300);
+    color: var(--sage-900);
+}
+
+.m1-page .btn-outline-secondary:hover {
+    background-color: var(--sage-100);
+    border-color: var(--sage-500);
+    color: var(--sage-900);
+}
+
+/* ===== PAGINATION M1 ===== */
+
+.m1-page .pagination .page-link {
+    background-color: #fff;
+    border-color: var(--sage-100);
+    color: var(--sage-500);
+}
+
+.m1-page .pagination .page-link:hover {
+    background-color: var(--sage-100);
+    color: var(--sage-900);
+}
+
+.m1-page .pagination .page-item.active .page-link {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+    color: #fff;
+}

@@ -1,109 +1,106 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master Keahlian</title>
-</head>
+@section('title', 'Daftar Keahlian')
 
-<body>
+@section('content')
+    @php
+        $keyword = $keyword ?? request('q', '');
+        $isStudent = auth()->user()?->role?->nama_role === 'Student';
+    @endphp
+    <div class="m1-page">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <h5 class="mb-1 fw-semibold">
+                        <i class="bi bi-book me-2"></i>
+                        Daftar Keahlian
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Jelajahi keahlian yang tersedia pada platform.
+                    </p>
+                </div>
 
-    <h1>Daftar Keahlian</h1>
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
-    @if (session('error'))
-        <p>{{ session('error') }}</p>
-    @endif
+                @if ($isStudent)
+                    <a href="{{ route('student.skill-suggestions.index') }}" class="btn btn-primary">
+                        <i class="bi bi-lightbulb"></i>
+                        Usulkan Keahlian
+                    </a>
+                @endif
+            </div>
 
-    @auth
-        @if (auth()->user()->role?->nama_role === 'Admin')
-            <p>
-                <a href="{{ route('admin.skills.create') }}">
-                    Tambah Keahlian
-                </a>
-            </p>
-            <p>
-                <a href="{{ route('admin.skill-suggestions.index') }}">
-                    Review Usulan Keahlian
-                </a>
-            </p>
-        @endif
-    @endauth
+            <div class="card-body">
+                <form method="GET" action="{{ route('skills.index') }}" class="row g-2 align-items-end mb-3">
 
-    <p>Daftar keahlian yang tersedia pada platform.</p>
+                    <div class="col-md-8 col-lg-6">
+                        <label for="q" class="form-label">
+                            Cari Keahlian
+                        </label>
 
-    <!-- FORM PENCARIAN -->
-    <form method="GET" action="{{ route('skills.index') }}">
-        <input type="text" name="q" value="{{ $keyword }}" placeholder="Cari keahlian...">
+                        <input id="q" type="text" name="q" class="form-control" value="{{ $keyword }}"
+                            placeholder="Cari nama atau kategori keahlian...">
+                    </div>
 
-        <button type="submit">Cari</button>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+                    </div>
 
-        <a href="{{ route('skills.index') }}">Reset</a>
-    </form>
+                    <div class="col-auto">
+                        <a href="{{ route('skills.index') }}" class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    </div>
+                </form>
 
-    <br>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px">No.</th>
+                                <th>Nama Keahlian</th>
+                                <th>Kategori Teknis</th>
+                            </tr>
+                        </thead>
 
-    <!-- TABEL SKILL -->
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>No.</th>
-                <th>Nama Keahlian</th>
-                <th>Kategori Teknis</th>
-                @auth
-                    @if (auth()->user()->role?->nama_role === 'Admin')
-                        <th>Aksi</th>
-                    @endif
-                @endauth
-            </tr>
-        </thead>
+                        <tbody>
+                            @forelse ($skills as $skill)
+                                <tr>
+                                    <td>
+                                        {{ $skills->firstItem() + $loop->index }}
+                                    </td>
 
-        <tbody>
-            @forelse ($skills as $skill)
-                <tr>
-                    <td>
-                        {{ $skills->firstItem() + $loop->index }}
-                    </td>
+                                    <td class="fw-semibold">
+                                        {{ $skill->nama_skill }}
+                                    </td>
 
-                    <td>{{ $skill->nama_skill }}</td>
+                                    <td>
+                                        @if ($skill->kategori_teknis)
+                                            <span class="badge text-bg-secondary">
+                                                {{ $skill->kategori_teknis }}
+                                            </span>
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-4">
+                                        Tidak ada keahlian ditemukan.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-                    <td>{{ $skill->kategori_teknis ?? '-' }}</td>
-
-                    @auth
-                        @if (auth()->user()->role?->nama_role === 'Admin')
-                            <td>
-                                <a href="{{ route('admin.skills.edit', $skill->id) }}">
-                                    Edit
-                                </a>
-
-                                <form method="POST" action="{{ route('admin.skills.destroy', $skill->id) }}"
-                                    style="display:inline;"
-                                    onsubmit="return confirm('Yakin ingin menghapus keahlian ini?')">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="submit">Hapus</button>
-                                </form>
-                            </td>
-                        @endif
-                    @endauth
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="{{ auth()->check() && auth()->user()->role?->nama_role === 'Admin' ? 4 : 3 }}">
-                        Tidak ada keahlian ditemukan.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-    <!-- PAGINATION -->
-    {{ $skills->links() }}
-
-</body>
-
-</html>
+            @if ($skills->hasPages())
+                <div class="card-footer">
+                    {{ $skills->links('pagination::bootstrap-5') }}
+                </div>
+            @endif
+        </div>
+    @endsection

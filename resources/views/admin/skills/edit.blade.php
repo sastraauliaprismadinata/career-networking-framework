@@ -1,51 +1,88 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Keahlian</title>
-</head>
+@section('title', 'Edit Keahlian')
 
-<body>
+@section('content')
 
-    <h1>Edit Keahlian</h1>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="m1-page">
+                <div class="card">
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+                    <div class="card-header">
+                        <h5 class="mb-1 fw-semibold">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Edit Data Keahlian
+                        </h5>
 
-    <form method="POST" action="{{ route('admin.skills.update', $skill->id) }}">
-        @csrf
-        @method('PUT')
+                        <p class="text-muted small mb-0">
+                            Perbarui informasi keahlian yang dipilih.
+                        </p>
+                    </div>
 
-        <div>
-            <label>Nama Keahlian</label>
-            <input type="text" name="nama_skill" value="{{ old('nama_skill', $skill->nama_skill) }}" maxlength="80"
-                required>
+                    <div class="card-body">
+
+                        <form method="POST" action="{{ route('admin.skills.update', $skill->id) }}">
+
+                            @csrf
+                            @method('PUT')
+
+                            {{-- NAMA KEAHLIAN --}}
+                            <div class="mb-3">
+                                <label for="nama_skill" class="form-label">
+                                    Nama Keahlian
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="text" id="nama_skill" name="nama_skill"
+                                    value="{{ old('nama_skill', $skill->nama_skill) }}" maxlength="80"
+                                    class="form-control @error('nama_skill') is-invalid @enderror" required>
+
+                                @error('nama_skill')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+
+                            {{-- KATEGORI TEKNIS --}}
+                            <div class="mb-4">
+                                <label for="kategori_teknis" class="form-label">
+                                    Kategori Teknis
+                                </label>
+
+                                <input type="text" id="kategori_teknis" name="kategori_teknis"
+                                    value="{{ old('kategori_teknis', $skill->kategori_teknis) }}" maxlength="60"
+                                    class="form-control @error('kategori_teknis') is-invalid @enderror">
+
+                                @error('kategori_teknis')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+
+                            {{-- TOMBOL AKSI --}}
+                            <div class="d-flex justify-content-end gap-2">
+
+                                <a href="{{ route('skills.index') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i>
+                                    Kembali
+                                </a>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg"></i>
+                                    Simpan Perubahan
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
         </div>
 
-        <div>
-            <label>Kategori Teknis</label>
-            <input type="text" name="kategori_teknis" value="{{ old('kategori_teknis', $skill->kategori_teknis) }}"
-                maxlength="60">
-        </div>
-
-        <div>
-            <button type="submit">Simpan Perubahan</button>
-        </div>
-    </form>
-
-    <p>
-        <a href="{{ route('skills.index') }}">
-            Kembali ke Daftar Keahlian
-        </a>
-    </p>
-
-</body>
-
-</html>
+    @endsection
