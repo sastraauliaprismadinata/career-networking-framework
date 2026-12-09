@@ -9,7 +9,7 @@
     <title>@yield('title', 'Autentikasi') | UNAIR Talent IT</title>
 
     {{-- CSS khusus autentikasi dari public --}}
-    @vite('resources/css/auth.css')
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v={{ filemtime(public_path('css/auth.css')) }}">
 </head>
 
 <body class="auth-page">
@@ -90,33 +90,18 @@
 
     <script>
         // Tombol tampilkan/sembunyikan password
-        document.querySelectorAll('[data-toggle-password]')
-            .forEach(function(button) {
+        document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const input = document.getElementById(button.dataset.togglePassword);
+                if (!input) return;
 
-                button.addEventListener('click', function() {
+                const show = input.type === 'password';
 
-                    const input = document.getElementById(
-                        button.dataset.togglePassword
-                    );
-
-                    if (!input) return;
-
-                    const show = input.type === 'password';
-
-                    input.type = show ? 'text' : 'password';
-
-                    button.textContent = show ?
-                        'Sembunyikan' :
-                        'Tampilkan';
-
-                    button.setAttribute(
-                        'aria-pressed',
-                        show ? 'true' : 'false'
-                    );
-
-                });
-
+                input.type = show ? 'text' : 'password';
+                button.textContent = show ? 'Sembunyikan' : 'Tampilkan';
+                button.setAttribute('aria-pressed', show ? 'true' : 'false');
             });
+        });
     </script>
 
     @stack('scripts')
