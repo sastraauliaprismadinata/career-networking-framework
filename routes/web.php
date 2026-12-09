@@ -22,7 +22,7 @@ Route::get('/', function () {
 });
 
 /* Route LaporanController — Akses: admin, hr SAJA */
-Route::middleware(['auth', 'role:admin,hr'])->group(function () {
+Route::middleware(['auth', 'account.active'])->group(function () {
     Route::get('/reports', [LaporanController::class, 'index'])->name('laporan.index');
 });
 
