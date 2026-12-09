@@ -7,7 +7,7 @@
     <form action="{{ route('admin.kategori-pengalaman.store') }}" method="POST">
         @csrf
         <div class="card-body">
-            @include('admin.kategori-pengalaman._form')
+            @include('admin.experience-categories._form')
         </div>
         <div class="card-footer">
             <button type="submit" class="btn btn-primary">Simpan</button>

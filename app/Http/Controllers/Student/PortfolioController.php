@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Mahasiswa;
+namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\ExperienceCategory;
@@ -32,12 +32,12 @@ class PortfolioController extends Controller
 
         $categories = ExperienceCategory::orderBy('nama_kategori')->get();
 
-        return view('mahasiswa.portofolio.index', compact('portfolios', 'categories'));
+        return view('student.portfolios.index', compact('portfolios', 'categories'));
     }
 
     public function create()
     {
-        return view('mahasiswa.portofolio.create', [
+        return view('student.portfolios.create', [
             'categories' => ExperienceCategory::orderBy('nama_kategori')->get(),
             'skills'     => Skill::orderBy('nama_skill')->get(),
         ]);
@@ -80,7 +80,7 @@ class PortfolioController extends Controller
 
         $portofolio->load(['skills', 'attachments']);
 
-        return view('mahasiswa.portofolio.edit', [
+        return view('student.portfolios.edit', [
             'portfolio'  => $portofolio,
             'categories' => ExperienceCategory::orderBy('nama_kategori')->get(),
             'skills'     => Skill::orderBy('nama_skill')->get(),

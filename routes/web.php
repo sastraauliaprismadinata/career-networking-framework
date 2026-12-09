@@ -6,15 +6,15 @@ use App\Http\Controllers\Admin\SkillSuggestionReviewController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InterviewScheduleController;
 use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\Mahasiswa\PortfolioController;
+use App\Http\Controllers\Student\PortfolioController;
 use App\Http\Controllers\SelectionResultController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\Student\SkillSuggestionController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CompanyController;
-use App\Http\Controllers\CandidateController;
-use App\Http\Controllers\ShortlistController;
-use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Hr\CandidateController;
+use App\Http\Controllers\Hr\ShortlistController;
+use App\Http\Controllers\Hr\InvitationController;
 
 
 Route::get('/', function () {
@@ -101,7 +101,7 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
         // M3 Master Perusahaan (CRUD khusus Admin)
 
         Route::get('/companies', [CompanyController::class, 'index'])
-             ->name('companies.index');
+            ->name('companies.index');
         Route::get('/companies/create', [CompanyController::class, 'create'])
             ->name('companies.create');
         Route::post('/companies', [CompanyController::class, 'store'])

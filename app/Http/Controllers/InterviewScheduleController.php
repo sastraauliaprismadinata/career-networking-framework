@@ -38,7 +38,7 @@ class InterviewScheduleController extends Controller
             ->get()
             ->groupBy('interview_invitation_id');
 
-        return view('transaksi4.student_index', compact('invitations', 'reschedules'));
+        return view('student.invitations.index', compact('invitations', 'reschedules'));
     }
 
     /**
@@ -160,7 +160,7 @@ class InterviewScheduleController extends Controller
             ->orderByDesc('interview_reschedules.created_at')
             ->get();
 
-        return view('transaksi4.hr_reschedules', compact('reschedules'));
+        return view('hr.reschedules.index', compact('reschedules'));
     }
 
     /**

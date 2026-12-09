@@ -8,7 +8,7 @@
         @csrf
         @method('PUT')
         <div class="card-body">
-            @include('mahasiswa.portofolio._form', ['portfolio' => $portfolio])
+            @include('student.portfolios._form', ['portfolio' => $portfolio])
         </div>
         <div class="card-footer">
             <button type="submit" class="btn btn-primary">Perbarui</button>

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -30,12 +31,12 @@ class CompanyController extends Controller
             ->withQueryString();
 
         // 3. Kirim ke Blade
-        return view('companies.index', compact('companies', 'keyword'));
+        return view('admin.companies.index', compact('companies', 'keyword'));
     }
 
     public function create()
     {
-        return view('companies.create');
+        return view('admin.companies.create');
     }
 
     public function store(Request $request)
@@ -64,7 +65,7 @@ class CompanyController extends Controller
     {
         $company = Company::findOrFail($id);
 
-        return view('companies.edit', compact('company'));
+        return view('admin.companies.edit', compact('company'));
     }
 
     public function update(Request $request, int $id)

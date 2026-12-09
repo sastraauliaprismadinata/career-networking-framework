@@ -7,7 +7,7 @@
     <form action="{{ route('mahasiswa.portofolio.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="card-body">
-            @include('mahasiswa.portofolio._form')
+            @include('student.portfolios._form')
         </div>
         <div class="card-footer">
             <button type="submit" class="btn btn-primary">Simpan</button>
