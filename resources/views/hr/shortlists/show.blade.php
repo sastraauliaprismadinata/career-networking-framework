@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ $list->nama_shortlist }}</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Shortlist Kandidat')
+
+@section('content')
 
     <p><a href="{{ route('hr.shortlists.index') }}">&larr; Kembali ke daftar shortlist</a></p>
 
@@ -43,5 +41,4 @@
         </tbody>
     </table>
 
-</body>
-</html>
+@endsection

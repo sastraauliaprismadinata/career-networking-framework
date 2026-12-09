@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Undangan Wawancara</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Undangan Wawancara')
+
+@section('content')
 
     <h1>Undangan Wawancara</h1>
 
@@ -40,5 +38,4 @@
 
     {{ $invitations->links() }}
 
-</body>
-</html>
+@endsection

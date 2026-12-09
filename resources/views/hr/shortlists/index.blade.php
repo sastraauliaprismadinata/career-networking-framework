@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Shortlist</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Shortlist Kandidat')
+
+@section('content')
 
     <h1>Shortlist</h1>
 
@@ -49,5 +47,4 @@
         </tbody>
     </table>
 
-</body>
-</html>
+@endsection

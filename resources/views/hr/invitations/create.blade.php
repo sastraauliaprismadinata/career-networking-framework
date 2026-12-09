@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Kirim Undangan Wawancara</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Undang Wawancara')
+
+@section('content')
 
     <p><a href="{{ route('hr.candidates.show', $student->id) }}">&larr; Kembali ke profil</a></p>
 
@@ -57,5 +55,4 @@
         <a href="{{ route('hr.candidates.show', $student->id) }}">Batal</a>
     </form>
 
-</body>
-</html>
+@endsection
