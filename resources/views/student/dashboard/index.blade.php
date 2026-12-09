@@ -20,50 +20,44 @@
         ];
 
         // ====== MENU SIDEBAR (ganti nama route sesuai web.php kamu) ======
-        $menus = [
-            [
-                'icon'  => 'bi-folder2-open',
-                'title' => 'Portofolio',
-                'desc'  => 'Tampilkan karya dan proyek terbaikmu agar dilihat HR.',
-                'route' => 'mahasiswa.portfolios.index',
-                'badge' => null,
-            ],
-            [
-                'icon'  => 'bi-briefcase',
-                'title' => 'Pengalaman',
-                'desc'  => 'Catat pengalaman organisasi, magang, dan kepanitiaan.',
-                'route' => 'mahasiswa.experiences.index',
-                'badge' => null,
-            ],
-            [
-                'icon'  => 'bi-tools',
-                'title' => 'Skill Saya',
-                'desc'  => 'Kelola keahlian IT yang kamu kuasai.',
-                'route' => 'mahasiswa.skills.index',
-                'badge' => null,
-            ],
-            [
-                'icon'  => 'bi-plus-circle',
-                'title' => 'Ajukan Skill Baru',
-                'desc'  => 'Skill yang kamu cari belum ada? Ajukan ke Admin.',
-                'route' => 'mahasiswa.skill-requests.index',
-                'badge' => null,
-            ],
-            [
-                'icon'  => 'bi-calendar-event',
-                'title' => 'Undangan Wawancara',
-                'desc'  => 'Lihat undangan dari HR, terima atau ajukan jadwal baru.',
-                'route' => 'mahasiswa.invitations.index',
-                'badge' => $stats['invitations_pending'] ?? null,
-            ],
-            [
-                'icon'  => 'bi-trophy',
-                'title' => 'Hasil Seleksi',
-                'desc'  => 'Pantau riwayat hasil seleksi dari perusahaan.',
-                'route' => 'mahasiswa.results.index',
-                'badge' => null,
-            ],
-        ];
+        // ====== MENU CEPAT (disamakan dengan route di sidebar mahasiswa) ======
+$menus = [
+    [
+        'icon'  => 'bi-briefcase',
+        'title' => 'Portofolio & Skill Saya',
+        'desc'  => 'Kelola karya, pengalaman, dan keahlian IT yang kamu kuasai.',
+        'route' => 'mahasiswa.portofolio.index',
+        'badge' => null,
+    ],
+    [
+        'icon'  => 'bi-journal-code',
+        'title' => 'Referensi Keahlian IT',
+        'desc'  => 'Lihat daftar keahlian IT yang tersedia di sistem.',
+        'route' => 'skills.index',
+        'badge' => null,
+    ],
+    [
+        'icon'  => 'bi-plus-circle',
+        'title' => 'Usulkan Keahlian',
+        'desc'  => 'Skill yang kamu cari belum ada? Usulkan ke Admin.',
+        'route' => 'student.skill-suggestions.index',
+        'badge' => null,
+    ],
+    [
+        'icon'  => 'bi-inbox',
+        'title' => 'Undangan Masuk',
+        'desc'  => 'Lihat undangan dari HR, terima atau ajukan jadwal baru.',
+        'route' => 'student.invitations',
+        'badge' => $stats['invitations_pending'] ?? null,
+    ],
+    [
+        'icon'  => 'bi-clock-history',
+        'title' => 'Riwayat Hasil Seleksi',
+        'desc'  => 'Pantau riwayat hasil seleksi dari perusahaan.',
+        'route' => 'student.selections',
+        'badge' => null,
+    ],
+];
     @endphp
 
     <style>
