@@ -53,7 +53,7 @@ class LaporanController extends Controller
                 'companies.nama_perusahaan',
                 'companies.industri',
                 DB::raw('COUNT(DISTINCT interview_invitations.id) as total_invited'),
-                DB::raw("COUNT(DISTINCT CASE WHEN interview_invitation.hasil_akhir = 'Accepted' THEN interview_invitations.id END) as total_accepted"),
+                DB::raw("COUNT(DISTINCT CASE WHEN interview_invitations.hasil_akhir = 'Accepted' THEN interview_invitations.id END) as total_accepted"),
                 DB::raw("COUNT(DISTINCT CASE WHEN interview_invitations.hasil_akhir = 'Rejected' THEN interview_invitations.id END) as total_rejected"),
                 DB::raw("COUNT(DISTINCT CASE WHEN interview_invitations.hasil_akhir = 'Pending' THEN interview_invitations.id END) as total_pending")
             )
