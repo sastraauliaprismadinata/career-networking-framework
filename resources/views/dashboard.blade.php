@@ -32,7 +32,7 @@
                 <li class="nav-item"><a class="nav-link" href="#fitur">Fitur</a></li>
                 <li class="nav-item"><a class="nav-link" href="#alur">Cara Kerja</a></li>
                 <li class="nav-item"><a class="nav-link" href="#peran">Untuk Siapa</a></li>
-
+                <li class="nav-item"><a class="nav-link" href="{{ route('skills.index') }}">Daftar Keahlian</a></li>
             </ul>
             <div class="d-flex gap-2 mt-3 mt-lg-0">
                 @auth
