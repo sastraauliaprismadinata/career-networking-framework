@@ -6,11 +6,16 @@ use App\Http\Controllers\Admin\SkillSuggestionReviewController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InterviewScheduleController;
 use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\Mahasiswa\PortfolioController;
+use App\Http\Controllers\Student\PortfolioController;
 use App\Http\Controllers\SelectionResultController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\Student\SkillSuggestionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Hr\CandidateController;
+use App\Http\Controllers\Hr\ShortlistController;
+use App\Http\Controllers\Hr\InvitationController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -92,7 +97,26 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
         Route::post('/skill-suggestions/{id}/reject', [SkillSuggestionReviewController::class, 'reject'])
             ->whereNumber('id')
             ->name('skill-suggestions.reject');
+
+        // M3 Master Perusahaan (CRUD khusus Admin)
+
+        Route::get('/companies', [CompanyController::class, 'index'])
+            ->name('companies.index');
+        Route::get('/companies/create', [CompanyController::class, 'create'])
+            ->name('companies.create');
+        Route::post('/companies', [CompanyController::class, 'store'])
+            ->name('companies.store');
+        Route::get('/companies/{id}/edit', [CompanyController::class, 'edit'])
+            ->whereNumber('id')
+            ->name('companies.edit');
+        Route::put('/companies/{id}', [CompanyController::class, 'update'])
+            ->whereNumber('id')
+            ->name('companies.update');
+        Route::delete('/companies/{id}', [CompanyController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('companies.destroy');
     });
+
 
 // M1 - Usulan Skill oleh Student
 Route::middleware(['auth', 'account.active', 'role:Student'])
@@ -145,3 +169,54 @@ Route::middleware(['auth', 'account.active', 'role:HR'])->group(function () {
         ->whereNumber('id')
         ->name('hr.selections.decide');
 });
+
+// Kategori Pengalaman (Admin)
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('kategori-pengalaman', ExperienceCategoryController::class)
+        ->except(['show'])
+        ->parameters(['kategori-pengalaman' => 'kategori_pengalaman']);
+});
+
+// Portofolio (Mahasiswa)
+Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    Route::resource('portofolio', PortfolioController::class)
+        ->except(['show']);
+});
+// T3 - Pengajuan Undangan Wawancara (khusus HR)
+Route::middleware(['auth', 'account.active', 'role:HR'])
+    ->prefix('hr')
+    ->name('hr.')
+    ->group(function () {
+        // Pencarian kandidat dan detail profil
+        Route::get('/candidates', [CandidateController::class, 'index'])
+            ->name('candidates.index');
+        Route::get('/candidates/{id}', [CandidateController::class, 'show'])
+            ->whereNumber('id')
+            ->name('candidates.show');
+
+        // Shortlist
+        Route::get('/shortlists', [ShortlistController::class, 'index'])
+            ->name('shortlists.index');
+        Route::post('/shortlists', [ShortlistController::class, 'store'])
+            ->name('shortlists.store');
+        Route::get('/shortlists/{id}', [ShortlistController::class, 'show'])
+            ->whereNumber('id')
+            ->name('shortlists.show');
+        Route::delete('/shortlists/{id}', [ShortlistController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('shortlists.destroy');
+        Route::post('/shortlists/{id}/candidates', [ShortlistController::class, 'addCandidate'])
+            ->whereNumber('id')
+            ->name('shortlists.candidates.add');
+        Route::delete('/shortlists/{id}/candidates/{studentId}', [ShortlistController::class, 'removeCandidate'])
+            ->whereNumber(['id', 'studentId'])
+            ->name('shortlists.candidates.remove');
+
+        // Undangan wawancara
+        Route::get('/invitations', [InvitationController::class, 'index'])
+            ->name('invitations.index');
+        Route::get('/invitations/create', [InvitationController::class, 'create'])
+            ->name('invitations.create');
+        Route::post('/invitations', [InvitationController::class, 'store'])
+            ->name('invitations.store');
+    });

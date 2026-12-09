@@ -35,7 +35,7 @@ class SkillController extends Controller
     public function create()
     {
         // Menampilkan formulir tambah keahlian
-        return view('skills.create');
+        return view('admin.skills.create');
     }
 
     public function store(Request $request)
@@ -84,7 +84,7 @@ class SkillController extends Controller
         // Ambil skill berdasarkan ID
         $skill = Skill::findOrFail($id);
 
-        return view('skills.edit', compact('skill'));
+        return view('admin.skills.edit', compact('skill'));
     }
 
     public function update(Request $request, int $id)
