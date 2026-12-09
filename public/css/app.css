@@ -1,3 +1,4 @@
+
 /* UNAIR Talent IT - palet sage green di atas AdminLTE 4 */
 
 :root {
@@ -669,6 +670,7 @@ a:hover {
         padding: 15px;
     }
 }
+
 /* =========================
    AUTH PAGE IMPROVEMENT
 ========================= */
@@ -1115,7 +1117,7 @@ a:hover {
 
 @media (min-width: 761px) {
 
-    html,
+    /* Perubahan: hanya body auth yang dikunci scroll */
     body.auth-page {
         height: 100%;
         overflow: hidden;
@@ -1273,7 +1275,7 @@ a:hover {
 
 @media (max-width: 760px) {
 
-    html,
+    /* Perubahan: hanya body auth yang diatur scroll */
     body.auth-page {
         height: auto;
         overflow-x: hidden;
@@ -1311,4 +1313,28 @@ a:hover {
         gap: 12px;
     }
 
+}
+
+/* Tombol Masuk disamakan dengan tombol Daftar */
+body.landing .lp-nav .btn-lp-outline {
+    background: var(--sage-900) !important;
+    border: 2px solid var(--sage-900) !important;
+    color: var(--sage-50) !important;
+}
+
+body.landing .lp-nav .btn-lp-outline:hover {
+    background: var(--sage-500) !important;
+    border-color: var(--sage-500) !important;
+    color: #fff !important;
+}
+body.landing .lp-nav a.btn-lp-outline {
+    background: var(--sage-900) !important;
+    border: 2px solid var(--sage-900) !important;
+    color: var(--sage-50) !important;
+}
+
+body.landing .lp-nav a.btn-lp-outline:hover {
+    background: var(--sage-500) !important;
+    border-color: var(--sage-500) !important;
+    color: #fff !important;
 }
