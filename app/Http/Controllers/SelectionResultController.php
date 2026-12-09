@@ -31,7 +31,7 @@ class SelectionResultController extends Controller
             ->orderByDesc('interview_invitations.jadwal_wawancara')
             ->get();
 
-        return view('hr.selections.index', compact('candidates'));
+        return view('transaksi5.hr_index', compact('candidates'));
     }
 
     /**
@@ -99,7 +99,7 @@ class SelectionResultController extends Controller
         // Cek apakah mahasiswa sudah memilih satu perusahaan magang
         $selectedOffer = $results->firstWhere('status_undangan', 'Offer Accepted');
 
-        return view('student.selections.index', compact('results', 'studentProfile', 'selectedOffer'));
+        return view('transaksi5.student_index', compact('results', 'studentProfile', 'selectedOffer'));
     }
 
     /**
