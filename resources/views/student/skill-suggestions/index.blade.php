@@ -3,9 +3,9 @@
 @section('title', 'Usulan Keahlian')
 
 @section('content')
+    <div class="m1-page">
+        <div class="row g-4">
 
-    <div class="row g-4">
-        <div class="m1-page">
             {{-- =====================================
          FORM PENGAJUAN
     ===================================== --}}
