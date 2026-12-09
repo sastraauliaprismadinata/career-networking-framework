@@ -60,9 +60,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Setelah login, arahkan ke dashboard sesuai role
-    Route::get('/auth-home', function () {
-        $role = strtolower(auth()->user()?->role?->nama_role ?? '');
-
+    Route::get('/auth-home', function (Illuminate\Http\Request $request) {
+    $role = strtolower($request->user()?->role?->nama_role ?? '');
         $target = [
             'admin'   => 'admin.dashboard',
             'hr'      => 'hr.dashboard',
