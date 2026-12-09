@@ -6,18 +6,18 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Beranda') | UNAIR Talent IT</title>
 
-    {{-- Dependency (versi sama dengan Siakad) --}}
+    {{-- Dependency (CDN, versi sama dengan sebelumnya) --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.0/dist/css/adminlte.min.css">
 
-    {{-- Warna UNAIR Talent IT (cyan, navy). Harus setelah CSS AdminLTE --}}
+    {{-- Tema Sage Green. Harus setelah CSS AdminLTE --}}
     <link rel="stylesheet" href="{{ asset('css/unair.css') }}">
 
     @stack('styles')
 </head>
 
-{{-- Catatan: sengaja TIDAK memakai "layout-fixed" supaya sidebar ikut scroll bersama halaman --}}
+{{-- Sengaja TIDAK memakai "layout-fixed" supaya sidebar ikut scroll bersama halaman --}}
 <body class="sidebar-expand-lg sidebar-mini">
     <div class="app-wrapper">
 
@@ -28,23 +28,32 @@
         <main class="app-main">
             <div class="app-content-header">
                 <div class="container-fluid">
-                    <h3 class="mb-0">@yield('title')</h3>
+                    <div class="row align-items-center">
+                        <div class="col-sm-6">
+                            <h3 class="mb-0">@yield('title')</h3>
+                        </div>
+                        <div class="col-sm-6">
+                            @include('layouts.partials.breadcrumb')
+                        </div>
+                    </div>
                 </div>
             </div>
+
             <div class="app-content">
                 <div class="container-fluid">
 
+                    {{-- Area pesan --}}
                     @if (session('success'))
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                             {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
                         </div>
                     @endif
 
                     @if (session('error'))
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
                             {{ session('error') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
                         </div>
                     @endif
 

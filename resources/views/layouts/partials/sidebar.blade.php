@@ -1,12 +1,111 @@
 @php
     $role = strtolower(Auth::user()?->role?->nama_role ?? '');
 
-    // Tujuan klik logo "UNAIR Talent IT" = dashboard milik role tersebut
-    $dashboardUrl = [
-        'admin'   => '/admin/dashboard',
-        'hr'      => '/hr/dashboard',
-        'student' => '/mahasiswa/dashboard',
-    ][$role] ?? '/';
+    // Mengubah nama route menjadi URL. Jika route belum dibuat, hasilnya '#'
+    // supaya halaman tidak error selama pengerjaan bertahap.
+    $url = fn (string $name) => Route::has($name) ? route($name) : '#';
+
+    // Dashboard tiap role
+    $dashboardRoute = [
+        'admin'   => 'admin.dashboard',
+        'hr'      => 'hr.dashboard',
+        'student' => 'student.dashboard',
+    ][$role] ?? null;
+
+    $dashboardUrl = $dashboardRoute ? $url($dashboardRoute) : url('/');
+
+    // Definisi menu per role.
+    // 'active' = pola nama route yang membuat menu tampil aktif.
+    $menus = [
+
+        'admin' => [
+            ['label' => 'Dashboard', 'icon' => 'bi-speedometer2',
+             'route' => 'admin.dashboard', 'active' => ['admin.dashboard']],
+
+            ['group' => 'MASTER DATA', 'icon' => 'bi-database', 'items' => [
+                ['label' => 'Master Keahlian', 'icon' => 'bi-tools',
+                 'route' => 'skills.index', 'active' => ['skills.*', 'admin.skills.*']],
+                ['label' => 'Kategori Pengalaman', 'icon' => 'bi-tags',
+                 'route' => 'admin.kategori-pengalaman.index', 'active' => ['admin.kategori-pengalaman.*']],
+                ['label' => 'Master Perusahaan', 'icon' => 'bi-building',
+                 'route' => 'admin.companies.index', 'active' => ['admin.companies.*']],
+                ['label' => 'Skill Suggestions', 'icon' => 'bi-lightbulb',
+                 'route' => 'admin.skill-suggestions.index', 'active' => ['admin.skill-suggestions.*']],
+            ]],
+
+            ['group' => 'MANAJEMEN', 'icon' => 'bi-gear', 'items' => [
+                ['label' => 'Manajemen Akun User', 'icon' => 'bi-person-gear',
+                 'route' => 'admin.users.index', 'active' => ['admin.users.*']],
+            ]],
+        ],
+
+        'hr' => [
+            ['label' => 'Dashboard HR', 'icon' => 'bi-speedometer2',
+             'route' => 'hr.dashboard', 'active' => ['hr.dashboard']],
+
+            ['group' => 'DATA PERUSAHAAN', 'icon' => 'bi-building', 'items' => [
+                ['label' => 'Profil Perusahaan', 'icon' => 'bi-building-gear',
+                 'route' => 'hr.company-profile', 'active' => ['hr.company-profile*']],
+            ]],
+
+            ['group' => 'REFERENSI', 'icon' => 'bi-book', 'items' => [
+                ['label' => 'Daftar Keahlian & Kategori', 'icon' => 'bi-list-check',
+                 'route' => 'skills.index', 'active' => ['skills.*']],
+            ]],
+
+            ['group' => 'KANDIDAT', 'icon' => 'bi-people', 'items' => [
+                ['label' => 'Cari & Kelola Kandidat', 'icon' => 'bi-search',
+                 'route' => 'hr.candidates.index', 'active' => ['hr.candidates.*']],
+                ['label' => 'Shortlist Kandidat', 'icon' => 'bi-bookmark-star',
+                 'route' => 'hr.shortlists.index', 'active' => ['hr.shortlists.*']],
+            ]],
+
+            ['group' => 'WAWANCARA', 'icon' => 'bi-calendar-event', 'items' => [
+                ['label' => 'Undangan Wawancara', 'icon' => 'bi-send',
+                 'route' => 'hr.invitations.index', 'active' => ['hr.invitations.*']],
+                ['label' => 'Permintaan Reschedule', 'icon' => 'bi-calendar2-week',
+                 'route' => 'hr.reschedules', 'active' => ['hr.reschedules'],
+                 'badge' => $pendingRescheduleCount ?? null],
+            ]],
+
+            ['group' => 'SELEKSI', 'icon' => 'bi-clipboard-check', 'items' => [
+                ['label' => 'Hasil Seleksi', 'icon' => 'bi-award',
+                 'route' => 'hr.selections', 'active' => ['hr.selections*']],
+            ]],
+        ],
+
+        'student' => [
+            ['label' => 'Dashboard Mahasiswa', 'icon' => 'bi-speedometer2',
+             'route' => 'student.dashboard', 'active' => ['student.dashboard']],
+
+            ['group' => 'PORTOFOLIO', 'icon' => 'bi-folder', 'items' => [
+                ['label' => 'Portofolio & Skill Saya', 'icon' => 'bi-briefcase',
+                 'route' => 'mahasiswa.portofolio.index', 'active' => ['mahasiswa.portofolio.*']],
+            ]],
+
+            ['group' => 'REFERENSI', 'icon' => 'bi-book', 'items' => [
+                ['label' => 'Referensi Keahlian IT', 'icon' => 'bi-journal-code',
+                 'route' => 'skills.index', 'active' => ['skills.*']],
+            ]],
+
+            ['group' => 'PENGAJUAN', 'icon' => 'bi-lightbulb', 'items' => [
+                ['label' => 'Pengajuan Skill', 'icon' => 'bi-plus-circle',
+                 'route' => 'student.skill-suggestions.index', 'active' => ['student.skill-suggestions.*']],
+            ]],
+
+            ['group' => 'UNDANGAN', 'icon' => 'bi-envelope', 'items' => [
+                ['label' => 'Undangan Masuk', 'icon' => 'bi-inbox',
+                 'route' => 'student.invitations', 'active' => ['student.invitations']],
+            ]],
+
+            ['group' => 'SELEKSI', 'icon' => 'bi-clipboard-check', 'items' => [
+                ['label' => 'Riwayat Hasil Seleksi', 'icon' => 'bi-clock-history',
+                 'route' => 'student.selections', 'active' => ['student.selections*']],
+            ]],
+        ],
+    ];
+
+    $menu = $menus[$role] ?? [];
 @endphp
 
 <aside class="app-sidebar shadow">
@@ -21,194 +120,48 @@
         <nav class="mt-2">
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
 
-                {{-- ========================= ADMIN ========================= --}}
-                @if ($role === 'admin')
+                @foreach ($menu as $entry)
 
-                    <li class="nav-item">
-                        <a href="/admin/dashboard" class="nav-link {{ request()->is('admin/dashboard*') ? 'active' : '' }}">
-                            <i class="nav-icon bi bi-speedometer2"></i><p>Dashboard</p>
-                        </a>
-                    </li>
+                    @if (isset($entry['group']))
+                        {{-- Menu berkelompok: menu-open jika salah satu anak sedang aktif --}}
+                        @php
+                            $groupActive = collect($entry['items'])
+                                ->contains(fn ($i) => request()->routeIs(...$i['active']));
+                        @endphp
+                        <li class="nav-item {{ $groupActive ? 'menu-open' : '' }}">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon bi {{ $entry['icon'] }}"></i>
+                                <p>{{ $entry['group'] }} <i class="nav-arrow bi bi-chevron-right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                @foreach ($entry['items'] as $item)
+                                    <li class="nav-item">
+                                        <a href="{{ $url($item['route']) }}"
+                                           class="nav-link {{ request()->routeIs(...$item['active']) ? 'active' : '' }}">
+                                            <i class="nav-icon bi {{ $item['icon'] }}"></i>
+                                            <p>
+                                                {{ $item['label'] }}
+                                                @if (!empty($item['badge']))
+                                                    <span class="badge text-bg-danger ms-1">{{ $item['badge'] }}</span>
+                                                @endif
+                                            </p>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </li>
+                    @else
+                        {{-- Menu tunggal (Dashboard) --}}
+                        <li class="nav-item">
+                            <a href="{{ $url($entry['route']) }}"
+                               class="nav-link {{ request()->routeIs(...$entry['active']) ? 'active' : '' }}">
+                                <i class="nav-icon bi {{ $entry['icon'] }}"></i>
+                                <p>{{ $entry['label'] }}</p>
+                            </a>
+                        </li>
+                    @endif
 
-                    {{-- Grup: MASTER DATA --}}
-                    <li class="nav-item {{ request()->is('admin/master-keahlian*', 'admin/kategori-pengalaman*', 'admin/master-perusahaan*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-database"></i>
-                            <p>MASTER DATA <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/admin/master-keahlian" class="nav-link {{ request()->is('admin/master-keahlian*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-tools"></i><p>Master Keahlian</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="/admin/kategori-pengalaman" class="nav-link {{ request()->is('admin/kategori-pengalaman*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-tags"></i><p>Kategori Pengalaman</p>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="/admin/master-perusahaan" class="nav-link {{ request()->is('admin/master-perusahaan*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-building"></i><p>Master Perusahaan</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: MANAJEMEN --}}
-                    <li class="nav-item {{ request()->is('admin/akun-user*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-gear"></i>
-                            <p>MANAJEMEN <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/admin/akun-user" class="nav-link {{ request()->is('admin/akun-user*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-person-gear"></i><p>Manajemen Akun User</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                {{-- ========================= HR ========================= --}}
-                @elseif ($role === 'hr')
-
-                    <li class="nav-item">
-                        <a href="/hr/dashboard" class="nav-link {{ request()->is('hr/dashboard*') ? 'active' : '' }}">
-                            <i class="nav-icon bi bi-speedometer2"></i><p>Dashboard HR</p>
-                        </a>
-                    </li>
-
-                    {{-- Grup: DATA PERUSAHAAN --}}
-                    <li class="nav-item {{ request()->is('hr/profil-perusahaan*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-building"></i>
-                            <p>DATA PERUSAHAAN <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/hr/profil-perusahaan" class="nav-link {{ request()->is('hr/profil-perusahaan*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-building-gear"></i><p>Profil Perusahaan</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: REFERENSI --}}
-                    <li class="nav-item {{ request()->is('hr/referensi-keahlian*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-book"></i>
-                            <p>REFERENSI <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/hr/referensi-keahlian" class="nav-link {{ request()->is('hr/referensi-keahlian*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-list-check"></i><p>Daftar Keahlian &amp; Kategori</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: KANDIDAT --}}
-                    <li class="nav-item {{ request()->is('hr/kandidat*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-people"></i>
-                            <p>KANDIDAT <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/hr/kandidat" class="nav-link {{ request()->is('hr/kandidat*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-search"></i><p>Cari &amp; Kelola Kandidat</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: WAWANCARA --}}
-                    <li class="nav-item {{ request()->is('hr/undangan*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-calendar-event"></i>
-                            <p>WAWANCARA <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/hr/undangan" class="nav-link {{ request()->is('hr/undangan*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-send"></i><p>Undangan Wawancara</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                {{-- ========================= MAHASISWA ========================= --}}
-                @elseif ($role === 'student')
-
-                    <li class="nav-item">
-                        <a href="/mahasiswa/dashboard" class="nav-link {{ request()->is('mahasiswa/dashboard*') ? 'active' : '' }}">
-                            <i class="nav-icon bi bi-speedometer2"></i><p>Dashboard Mahasiswa</p>
-                        </a>
-                    </li>
-
-                    {{-- Grup: PORTOFOLIO --}}
-                    <li class="nav-item {{ request()->is('mahasiswa/portofolio*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-folder"></i>
-                            <p>PORTOFOLIO <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/mahasiswa/portofolio" class="nav-link {{ request()->is('mahasiswa/portofolio*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-briefcase"></i><p>Portofolio &amp; Skill Saya</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: REFERENSI --}}
-                    <li class="nav-item {{ request()->is('mahasiswa/referensi-keahlian*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-book"></i>
-                            <p>REFERENSI <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/mahasiswa/referensi-keahlian" class="nav-link {{ request()->is('mahasiswa/referensi-keahlian*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-journal-code"></i><p>Referensi Keahlian IT</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: UNDANGAN --}}
-                    <li class="nav-item {{ request()->is('mahasiswa/undangan*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-envelope"></i>
-                            <p>UNDANGAN <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/mahasiswa/undangan" class="nav-link {{ request()->is('mahasiswa/undangan*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-inbox"></i><p>Undangan Masuk</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    {{-- Grup: SELEKSI --}}
-                    <li class="nav-item {{ request()->is('mahasiswa/hasil-seleksi*') ? 'menu-open' : '' }}">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-clipboard-check"></i>
-                            <p>SELEKSI <i class="nav-arrow bi bi-chevron-right"></i></p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a href="/mahasiswa/hasil-seleksi" class="nav-link {{ request()->is('mahasiswa/hasil-seleksi*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-clock-history"></i><p>Riwayat Hasil Seleksi</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                @endif
+                @endforeach
 
             </ul>
         </nav>
