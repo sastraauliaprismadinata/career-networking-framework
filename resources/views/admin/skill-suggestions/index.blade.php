@@ -3,24 +3,6 @@
 @section('title', 'Review Usulan Keahlian')
 
 @section('content')
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
-
-@if ($errors->any())
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
-
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
@@ -28,8 +10,8 @@
             <small class="text-muted d-block">Usulan keahlian yang menunggu persetujuan Admin.</small>
         </div>
 
-        <a href="{{ route('skills.index') }}" class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-arrow-left"></i> Kembali ke Daftar Keahlian
+        <a href="{{ route('skills.index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Kembali ke Keahlian
         </a>
     </div>
 
@@ -51,7 +33,9 @@
                     @forelse ($suggestions as $suggestion)
                         <tr>
                             <td>{{ $suggestions->firstItem() + $loop->index }}</td>
-                            <td class="fw-medium">{{ $suggestion->nama_mahasiswa }}</td>
+                            <td class="fw-medium">
+                                {{ $suggestion->student?->user?->name ?? $suggestion->student?->nama ?? $suggestion->nama_mahasiswa ?? '-' }}
+                            </td>
                             <td>{{ $suggestion->nama_skill }}</td>
                             <td>
                                 <span class="badge text-bg-secondary">{{ $suggestion->kategori_teknis }}</span>
@@ -78,8 +62,12 @@
                                           onsubmit="return confirm('Tolak usulan keahlian ini?')">
                                         @csrf
                                         <div class="mb-2">
-                                            <label class="form-label small mb-1">Catatan Admin (Opsional)</label>
-                                            <textarea name="catatan_admin" rows="2"
+                                            <label for="catatan_admin_{{ $suggestion->id }}" class="form-label small mb-1">
+                                                Catatan Admin (Opsional)
+                                            </label>
+                                            <textarea id="catatan_admin_{{ $suggestion->id }}"
+                                                      name="catatan_admin"
+                                                      rows="2"
                                                       class="form-control form-control-sm"
                                                       placeholder="Tulis alasan penolakan jika ada...">{{ old('catatan_admin') }}</textarea>
                                         </div>
@@ -93,7 +81,7 @@
                     @empty
                         <tr>
                             <td colspan="7" class="text-center text-muted py-4">
-                                Tidak ada usulan keahlian yang menunggu persetujuan.
+                                Data tidak ditemukan.
                             </td>
                         </tr>
                     @endforelse
@@ -102,10 +90,8 @@
         </div>
     </div>
 
-    @if ($suggestions->hasPages())
-        <div class="card-footer">
-            {{ $suggestions->links() }}
-        </div>
-    @endif
+    <div class="card-footer">
+        {{ $suggestions->links() }}
+    </div>
 </div>
 @endsection

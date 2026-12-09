@@ -11,6 +11,7 @@ use App\Http\Controllers\Hr\DashboardController as HrDashboardController;
 use App\Http\Controllers\Hr\InvitationController;
 use App\Http\Controllers\Hr\ShortlistController;
 use App\Http\Controllers\InterviewScheduleController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\SelectionResultController;
 use App\Http\Controllers\SkillController;
@@ -22,12 +23,19 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| PUBLIK
+| PUBLIK (bisa dibuka siapa saja, login atau belum)
 |--------------------------------------------------------------------------
 */
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [LandingController::class, 'index'])->name('home');
+
+// /dashboard bisa dibuka siapa saja:
+// - guest         -> landing page
+// - sudah login   -> dashboard sesuai role
+Route::get('/dashboard', function (Request $request) {
+    return $request->user()
+        ? redirect()->route('auth.home')
+        : redirect()->route('home');
+})->name('dashboard');
 
 // M1 - Daftar Master Keahlian (Guest, Student, HR, dan Admin)
 Route::get('/skills', [SkillController::class, 'index'])
@@ -42,7 +50,7 @@ if (app()->environment('local')) {
 
 /*
 |--------------------------------------------------------------------------
-| GUEST (belum login)
+| GUEST-ONLY (hanya yang belum login)
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
