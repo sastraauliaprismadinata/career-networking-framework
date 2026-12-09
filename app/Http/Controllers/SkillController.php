@@ -29,7 +29,7 @@ class SkillController extends Controller
             ->withQueryString();
 
         // 3. Kirim data ke halaman Blade
-        return view('skills.index', compact('skills', 'keyword'));
+       return view('admin.skills.index', compact('skills', 'keyword'));
     }
 
     public function create()

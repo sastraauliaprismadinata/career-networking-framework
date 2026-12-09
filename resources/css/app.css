@@ -102,7 +102,6 @@ body {
     color: #fff;
     font-weight: 600;
 }
-
 /* ===== Tombol ===== */
 .btn-primary {
     --bs-btn-bg: var(--sage-500);
@@ -135,6 +134,57 @@ body {
     --bs-btn-hover-color: #fff;
     --bs-btn-active-bg: var(--sage-900);
     --bs-btn-active-color: #fff;
+}
+.btn-warning {
+    --bs-btn-bg: var(--sage-300);
+    --bs-btn-border-color: var(--sage-300);
+    --bs-btn-color: var(--sage-900);
+    --bs-btn-hover-bg: var(--sage-500);
+    --bs-btn-hover-border-color: var(--sage-500);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--sage-900);
+    --bs-btn-active-border-color: var(--sage-900);
+    --bs-btn-active-color: #fff;
+    --bs-btn-disabled-bg: var(--sage-100);
+    --bs-btn-disabled-border-color: var(--sage-100);
+    --bs-btn-focus-shadow-rgb: 168, 184, 160;
+}
+.btn-outline-warning {
+    --bs-btn-color: var(--sage-500);
+    --bs-btn-border-color: var(--sage-300);
+    --bs-btn-hover-bg: var(--sage-300);
+    --bs-btn-hover-border-color: var(--sage-300);
+    --bs-btn-hover-color: var(--sage-900);
+    --bs-btn-active-bg: var(--sage-500);
+    --bs-btn-active-border-color: var(--sage-500);
+    --bs-btn-active-color: #fff;
+}
+
+/* ===== Form & link ===== */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sage-300);
+    box-shadow: 0 0 0 .2rem rgba(108, 122, 101, .25);
+}
+.form-check-input:checked {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+}
+a {
+    color: var(--sage-500);
+}
+a:hover {
+    color: var(--sage-900);
+}
+
+/* Pagination */
+.page-link {
+    color: var(--sage-500);
+}
+.page-item.active .page-link {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+    color: #fff;
 }
 
 /* ===== Form & link ===== */

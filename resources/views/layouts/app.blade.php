@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.0/dist/css/adminlte.min.css">
 
-    {{-- Warna UNAIR Talent IT (cyan, navy). Harus setelah CSS AdminLTE --}}
-    <link rel="stylesheet" href="{{ asset('css/unair.css') }}">
+    {{-- Tema Sage Green UNAIR Talent IT (dimuat setelah CSS AdminLTE) --}}
+@vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')
 </head>
