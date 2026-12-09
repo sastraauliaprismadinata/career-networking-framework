@@ -1,66 +1,102 @@
 <?php
 
+use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ExperienceCategoryController;
 use App\Http\Controllers\Admin\HrApprovalController;
 use App\Http\Controllers\Admin\SkillSuggestionReviewController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Hr\CandidateController;
+use App\Http\Controllers\Hr\DashboardController as HrDashboardController;
+use App\Http\Controllers\Hr\InvitationController;
+use App\Http\Controllers\Hr\ShortlistController;
 use App\Http\Controllers\InterviewScheduleController;
 use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\Student\PortfolioController;
 use App\Http\Controllers\SelectionResultController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
+use App\Http\Controllers\Student\PortfolioController;
 use App\Http\Controllers\Student\SkillSuggestionController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\CompanyController;
-use App\Http\Controllers\Hr\CandidateController;
-use App\Http\Controllers\Hr\ShortlistController;
-use App\Http\Controllers\Hr\InvitationController;
 
-
+/*
+|--------------------------------------------------------------------------
+| PUBLIK
+|--------------------------------------------------------------------------
+*/
 Route::get('/', function () {
     return view('welcome');
 });
 
-/* Route LaporanController — Akses: admin, hr SAJA */
-Route::middleware(['auth', 'role:admin,hr'])->group(function () {
-    Route::get('/reports', [LaporanController::class, 'index'])->name('laporan.index');
-});
+// M1 - Daftar Master Keahlian (Guest, Student, HR, dan Admin)
+Route::get('/skills', [SkillController::class, 'index'])
+    ->name('skills.index');
 
-Route::get('/tes-layout', function () {
-    return view('tes-layout');
-});
+// Halaman uji layout: hanya tersedia di environment lokal
+if (app()->environment('local')) {
+    Route::get('/tes-layout', function () {
+        return view('tes-layout');
+    });
+}
 
+/*
+|--------------------------------------------------------------------------
+| GUEST (belum login)
+|--------------------------------------------------------------------------
+*/
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])
-        ->name('login');
-
-    Route::post('/login', [AuthController::class, 'login'])
-        ->name('login.submit');
-
-    Route::get('/register', [AuthController::class, 'showRegister'])
-        ->name('register');
-
-    Route::post('/register', [AuthController::class, 'register'])
-        ->name('register.submit');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 });
 
+/*
+|--------------------------------------------------------------------------
+| SUDAH LOGIN (semua role)
+|--------------------------------------------------------------------------
+*/
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Halaman sementara untuk menguji login
+    // Setelah login, arahkan ke dashboard sesuai role
     Route::get('/auth-home', function () {
-        return view('auth.home');
+        $role = strtolower(auth()->user()?->role?->nama_role ?? '');
+
+        $target = [
+            'admin'   => 'admin.dashboard',
+            'hr'      => 'hr.dashboard',
+            'student' => 'student.dashboard',
+        ][$role] ?? null;
+
+        abort_unless($target, 403);
+
+        return redirect()->route($target);
     })
-        ->middleware(['auth', 'account.active'])
+        ->middleware('account.active')
         ->name('auth.home');
 });
 
+// Laporan: Admin dan HR saja
+Route::middleware(['auth', 'account.active', 'role:Admin,HR'])->group(function () {
+    Route::get('/reports', [LaporanController::class, 'index'])
+        ->name('laporan.index');
+});
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['auth', 'account.active', 'role:Admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        // T1 Persetujuan Akun
+        // Dashboard
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // T1 Persetujuan Akun HR
         Route::get('/hr-approvals', [HrApprovalController::class, 'index'])
             ->name('hr-approvals.index');
         Route::get('/hr-approvals/{id}', [HrApprovalController::class, 'show'])
@@ -73,7 +109,7 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
             ->whereNumber('id')
             ->name('hr-approvals.reject');
 
-        // M1 Keahlian
+        // M1 Master Keahlian
         Route::get('/skills/create', [SkillController::class, 'create'])
             ->name('skills.create');
         Route::post('/skills', [SkillController::class, 'store'])
@@ -88,7 +124,7 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
             ->whereNumber('id')
             ->name('skills.destroy');
 
-        // Daftar usulan Pending
+        // M1 Skill Suggestions (usulan Pending)
         Route::get('/skill-suggestions', [SkillSuggestionReviewController::class, 'index'])
             ->name('skill-suggestions.index');
         Route::post('/skill-suggestions/{id}/approve', [SkillSuggestionReviewController::class, 'approve'])
@@ -98,8 +134,12 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
             ->whereNumber('id')
             ->name('skill-suggestions.reject');
 
-        // M3 Master Perusahaan (CRUD khusus Admin)
+        // M2 Kategori Pengalaman
+        Route::resource('kategori-pengalaman', ExperienceCategoryController::class)
+            ->except(['show'])
+            ->parameters(['kategori-pengalaman' => 'kategori_pengalaman']);
 
+        // M3 Master Perusahaan
         Route::get('/companies', [CompanyController::class, 'index'])
             ->name('companies.index');
         Route::get('/companies/create', [CompanyController::class, 'create'])
@@ -117,76 +157,23 @@ Route::middleware(['auth', 'account.active', 'role:Admin'])
             ->name('companies.destroy');
     });
 
-
-// M1 - Usulan Skill oleh Student
-Route::middleware(['auth', 'account.active', 'role:Student'])
-    ->prefix('student')
-    ->name('student.')
-    ->group(function () {
-        Route::get('/skill-suggestions', [SkillSuggestionController::class, 'index'])
-            ->name('skill-suggestions.index');
-        Route::post('/skill-suggestions', [SkillSuggestionController::class, 'store'])
-            ->name('skill-suggestions.store');
-    });
-
-// M1 - Daftar Master Keahlian (Guest, Student, HR, dan Admin)
-Route::get('/skills', [SkillController::class, 'index'])
-    ->name('skills.index');
-
-// Transaksi 4 & 5 - Route khusus Student
-Route::middleware(['auth', 'account.active', 'role:Student'])->group(function () {
-    // T4: Undangan Wawancara & Reschedule Maksimal 2x
-    Route::get('/student/invitations', [InterviewScheduleController::class, 'studentInvitations'])
-        ->name('student.invitations');
-    Route::post('/invitations/{id}/respond', [InterviewScheduleController::class, 'respondInvitation'])
-        ->whereNumber('id')
-        ->name('invitations.respond');
-    Route::post('/invitations/{id}/reschedule', [InterviewScheduleController::class, 'requestReschedule'])
-        ->whereNumber('id')
-        ->name('invitations.reschedule');
-
-    // T5: Hasil Seleksi & Pemilihan Satu Tawaran Magang
-    Route::get('/student/selections', [SelectionResultController::class, 'studentIndex'])
-        ->name('student.selections');
-    Route::post('/student/selections/{id}/accept', [SelectionResultController::class, 'acceptOffer'])
-        ->whereNumber('id')
-        ->name('student.selections.accept');
-});
-
-// Transaksi 4 & 5 - Route khusus HR
+/*
+|--------------------------------------------------------------------------
+| HR
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['auth', 'account.active', 'role:HR'])->group(function () {
-    // T4: Peninjauan Reschedule Wawancara
-    Route::get('/hr/reschedules', [InterviewScheduleController::class, 'hrReschedules'])
-        ->name('hr.reschedules');
+
+    // Route HR yang URL-nya tanpa prefix /hr (dipertahankan agar view lama tidak rusak)
     Route::post('/reschedules/{rescheduleId}/review', [InterviewScheduleController::class, 'reviewReschedule'])
         ->whereNumber('rescheduleId')
         ->name('reschedules.review');
 
-    // T5: Pencatatan Hasil Akhir Seleksi
-    Route::get('/hr/selections', [SelectionResultController::class, 'hrIndex'])
-        ->name('hr.selections');
-    Route::post('/hr/selections/{id}/decide', [SelectionResultController::class, 'storeDecision'])
-        ->whereNumber('id')
-        ->name('hr.selections.decide');
-});
+    Route::prefix('hr')->name('hr.')->group(function () {
+        // Dashboard
+        Route::get('/dashboard', [HrDashboardController::class, 'index'])
+            ->name('dashboard');
 
-// Kategori Pengalaman (Admin)
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('kategori-pengalaman', ExperienceCategoryController::class)
-        ->except(['show'])
-        ->parameters(['kategori-pengalaman' => 'kategori_pengalaman']);
-});
-
-// Portofolio (Mahasiswa)
-Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
-    Route::resource('portofolio', PortfolioController::class)
-        ->except(['show']);
-});
-// T3 - Pengajuan Undangan Wawancara (khusus HR)
-Route::middleware(['auth', 'account.active', 'role:HR'])
-    ->prefix('hr')
-    ->name('hr.')
-    ->group(function () {
         // Pencarian kandidat dan detail profil
         Route::get('/candidates', [CandidateController::class, 'index'])
             ->name('candidates.index');
@@ -212,11 +199,68 @@ Route::middleware(['auth', 'account.active', 'role:HR'])
             ->whereNumber(['id', 'studentId'])
             ->name('shortlists.candidates.remove');
 
-        // Undangan wawancara
+        // T3 Undangan wawancara
         Route::get('/invitations', [InvitationController::class, 'index'])
             ->name('invitations.index');
         Route::get('/invitations/create', [InvitationController::class, 'create'])
             ->name('invitations.create');
         Route::post('/invitations', [InvitationController::class, 'store'])
             ->name('invitations.store');
+
+        // T4 Peninjauan reschedule
+        Route::get('/reschedules', [InterviewScheduleController::class, 'hrReschedules'])
+            ->name('reschedules');
+
+        // T5 Hasil akhir seleksi
+        Route::get('/selections', [SelectionResultController::class, 'hrIndex'])
+            ->name('selections');
+        Route::post('/selections/{id}/decide', [SelectionResultController::class, 'storeDecision'])
+            ->whereNumber('id')
+            ->name('selections.decide');
     });
+});
+
+/*
+|--------------------------------------------------------------------------
+| MAHASISWA (Student)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'account.active', 'role:Student'])->group(function () {
+
+    // Route mahasiswa yang URL-nya tanpa prefix /student (dipertahankan)
+    Route::post('/invitations/{id}/respond', [InterviewScheduleController::class, 'respondInvitation'])
+        ->whereNumber('id')
+        ->name('invitations.respond');
+    Route::post('/invitations/{id}/reschedule', [InterviewScheduleController::class, 'requestReschedule'])
+        ->whereNumber('id')
+        ->name('invitations.reschedule');
+
+    Route::prefix('student')->name('student.')->group(function () {
+        // Dashboard
+        Route::get('/dashboard', [StudentDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // M1 Usulan skill
+        Route::get('/skill-suggestions', [SkillSuggestionController::class, 'index'])
+            ->name('skill-suggestions.index');
+        Route::post('/skill-suggestions', [SkillSuggestionController::class, 'store'])
+            ->name('skill-suggestions.store');
+
+        // T4 Undangan wawancara (reschedule maksimal 2x)
+        Route::get('/invitations', [InterviewScheduleController::class, 'studentInvitations'])
+            ->name('invitations');
+
+        // T5 Hasil seleksi dan pemilihan satu tawaran magang
+        Route::get('/selections', [SelectionResultController::class, 'studentIndex'])
+            ->name('selections');
+        Route::post('/selections/{id}/accept', [SelectionResultController::class, 'acceptOffer'])
+            ->whereNumber('id')
+            ->name('selections.accept');
+    });
+
+    // Portofolio (URL dan nama route lama dipertahankan: mahasiswa.portofolio.*)
+    Route::prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+        Route::resource('portofolio', PortfolioController::class)
+            ->except(['show']);
+    });
+});
