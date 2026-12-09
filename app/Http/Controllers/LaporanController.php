@@ -16,6 +16,7 @@ class LaporanController extends Controller
     {
         $user = Auth::user();
 
+        // Validasi role langsung di controller (Hanya Admin dan HR yang diizinkan)
         $roleName = DB::table('roles')
             ->where('id', $user->role_id)
             ->value('nama_role');
@@ -28,15 +29,15 @@ class LaporanController extends Controller
         $isHr = ($roleName === 'HR');
 
         // 1. REKAP TALENTA PER KEAHLIAN
-        // Menggabungkan tabel skills -> portfolio_skills -> portfolios
+        // Menggabungkan tabel skills -> portfolio_skill -> portfolios
         $skillReport = DB::table('skills')
-            ->leftJoin('portfolio_skills', 'skills.id', '=', 'portfolio_skills.skill_id')
-            ->leftJoin('portfolios', 'portfolio_skills.portfolio_id', '=', 'portfolios.id')
+            ->leftJoin('portfolio_skill', 'skills.id', '=', 'portfolio_skill.skill_id')
+            ->leftJoin('portfolios', 'portfolio_skill.portfolio_id', '=', 'portfolios.id')
             ->select(
                 'skills.id as id_skill',
                 'skills.nama_skill',
                 'skills.kategori_teknis',
-                DB::raw('COUNT(DISTINCT portfolios.student_id) as total_students'),
+                DB::raw('COUNT(DISTINCT portfolios.user_id) as total_students'),
                 DB::raw('COUNT(DISTINCT portfolios.id) as total_portfolios')
             )
             ->groupBy('skills.id', 'skills.nama_skill', 'skills.kategori_teknis')
@@ -60,7 +61,7 @@ class LaporanController extends Controller
             ->groupBy('companies.id', 'companies.nama_perusahaan', 'companies.industri')
             ->orderByDesc('total_accepted');
 
-        // Jika yang login adalah HR, filter data hanya untuk perusahaan tempat HR bekerja
+        // Jika yang login adalah HR, filter data hanya untuk perusahaan tempat HR tersebut bernaung
         if ($isHr) {
             $hrProfile = DB::table('hr_profiles')
                 ->where('user_id', $user->id)
