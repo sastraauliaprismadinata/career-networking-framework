@@ -35,9 +35,11 @@ class CompanyController extends Controller
     }
 
     public function create()
-    {
-        return view('admin.companies.create');
-    }
+{
+    $company = null;
+
+    return view('admin.companies.create', compact('company'));
+}
 
     public function store(Request $request)
     {
@@ -61,12 +63,12 @@ class CompanyController extends Controller
             ->with('success', 'Perusahaan berhasil ditambahkan.');
     }
 
-    public function edit(int $id)
-    {
-        $company = Company::findOrFail($id);
+   public function edit($id)
+{
+    $company = Company::findOrFail($id);
 
-        return view('admin.companies.edit', compact('company'));
-    }
+    return view('admin.companies.edit', compact('company'));
+}
 
     public function update(Request $request, int $id)
     {
