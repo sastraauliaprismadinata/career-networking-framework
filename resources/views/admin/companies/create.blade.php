@@ -14,7 +14,7 @@
     <form method="POST" action="{{ route('admin.companies.store') }}" enctype="multipart/form-data">
         @csrf
 
-        @include('companies._form', ['company' => null])
+        @include('admin.companies._form', ['company' => null])
 
         <button type="submit">Simpan</button>
         <a href="{{ route('admin.companies.index') }}">Batal</a>

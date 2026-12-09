@@ -15,7 +15,7 @@
         @csrf
         @method('PUT')
 
-        @include('companies._form', ['company' => $company])
+        @include('admin.companies._form', ['company' => $company])
 
         <button type="submit">Perbarui</button>
         <a href="{{ route('admin.companies.index') }}">Batal</a>

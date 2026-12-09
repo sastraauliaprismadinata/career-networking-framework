@@ -20,12 +20,12 @@ class ExperienceCategoryController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.kategori-pengalaman.index', compact('kategori'));
+        return view('admin.experience-categories.index', compact('kategori'));
     }
 
     public function create()
     {
-        return view('admin.kategori-pengalaman.create');
+        return view('admin.experience-categories.create');
     }
 
     public function store(Request $request)
@@ -44,7 +44,7 @@ class ExperienceCategoryController extends Controller
 
     public function edit(ExperienceCategory $kategori_pengalaman)
     {
-        return view('admin.kategori-pengalaman.edit', [
+        return view('admin.experience-categories.edit', [
             'kategori' => $kategori_pengalaman,
         ]);
     }

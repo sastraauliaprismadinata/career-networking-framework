@@ -8,7 +8,7 @@
         @csrf
         @method('PUT')
         <div class="card-body">
-            @include('admin.kategori-pengalaman._form', ['kategori' => $kategori])
+            @include('admin.experience-categories._form', ['kategori' => $kategori])
         </div>
         <div class="card-footer">
             <button type="submit" class="btn btn-primary">Perbarui</button>
