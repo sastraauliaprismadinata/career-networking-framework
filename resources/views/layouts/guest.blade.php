@@ -8,19 +8,26 @@
 
     <title>@yield('title', 'Autentikasi') | UNAIR Talent IT</title>
 
-    {{-- CSS khusus autentikasi dari public --}}
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v={{ filemtime(public_path('css/auth.css')) }}">
+    {{-- CSS autentikasi melalui public, tanpa Vite --}}
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
 
 <body class="auth-page">
 
     <div class="auth-layout">
 
-        {{-- PANEL KIRI --}}
+        {{-- ===================================== --}}
+        {{-- PANEL KIRI - BRANDING --}}
+        {{-- ===================================== --}}
+
         <aside class="auth-brand-panel">
 
-            <a href="{{ url('/') }}" class="auth-brand">
-                <span class="auth-logo">UT</span>
+            {{-- Logo dapat diklik ke Landing Page --}}
+            <a href="{{ url('/') }}" class="auth-brand" aria-label="Kembali ke beranda UNAIR Talent IT">
+
+                <span class="auth-logo" aria-hidden="true">
+                    UT
+                </span>
 
                 <span>
                     UNAIR <strong>Talent IT</strong>
@@ -30,7 +37,7 @@
             <div class="auth-brand-content">
 
                 <span class="auth-eyebrow">
-                    TALENT SCOUTING & INTERNSHIP RECRUITMENT
+                    TALENT SCOUTING &amp; INTERNSHIP RECRUITMENT
                 </span>
 
                 <h1>
@@ -42,22 +49,29 @@
                 </p>
 
                 <div class="auth-benefits">
+
                     <div>
                         <span>01</span>
-                        <p>Bangun profil dan portofolio profesional.</p>
+                        <p>
+                            Bangun profil dan portofolio profesional.
+                        </p>
                     </div>
 
                     <div>
                         <span>02</span>
-                        <p>Temukan peluang magang dan talenta TI.</p>
+                        <p>
+                            Temukan peluang magang dan talenta TI.
+                        </p>
                     </div>
 
                     <div>
                         <span>03</span>
-                        <p>Kelola proses rekrutmen secara terarah.</p>
+                        <p>
+                            Kelola proses rekrutmen secara terarah.
+                        </p>
                     </div>
-                </div>
 
+                </div>
             </div>
 
             <p class="auth-brand-footer">
@@ -66,15 +80,25 @@
 
         </aside>
 
-        {{-- PANEL KANAN --}}
+        {{-- ===================================== --}}
+        {{-- PANEL KANAN - LOGIN / REGISTER --}}
+        {{-- ===================================== --}}
+
         <main class="auth-main">
 
             <div class="auth-container @yield('container_class')">
 
-                <div class="auth-mobile-logo">
-                    <span class="auth-logo">UT</span>
-                    <strong>UNAIR Talent IT</strong>
-                </div>
+                {{-- Logo khusus mobile, juga bisa diklik --}}
+                <a href="{{ url('/') }}" class="auth-mobile-logo" aria-label="Kembali ke beranda UNAIR Talent IT">
+
+                    <span class="auth-logo" aria-hidden="true">
+                        UT
+                    </span>
+
+                    <strong>
+                        UNAIR Talent IT
+                    </strong>
+                </a>
 
                 @yield('content')
 
@@ -88,20 +112,45 @@
 
     </div>
 
+    {{-- ===================================== --}}
+    {{-- TOGGLE PASSWORD --}}
+    {{-- ===================================== --}}
+
     <script>
-        // Tombol tampilkan/sembunyikan password
-        document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
-            button.addEventListener('click', function () {
-                const input = document.getElementById(button.dataset.togglePassword);
-                if (!input) return;
+        document.querySelectorAll('[data-toggle-password]')
+            .forEach(function(button) {
 
-                const show = input.type === 'password';
+                button.addEventListener('click', function() {
 
-                input.type = show ? 'text' : 'password';
-                button.textContent = show ? 'Sembunyikan' : 'Tampilkan';
-                button.setAttribute('aria-pressed', show ? 'true' : 'false');
+                    const input = document.getElementById(
+                        button.dataset.togglePassword
+                    );
+
+                    if (!input) return;
+
+                    const show = input.type === 'password';
+
+                    input.type = show ? 'text' : 'password';
+
+                    button.textContent = show ?
+                        'Sembunyikan' :
+                        'Tampilkan';
+
+                    button.setAttribute(
+                        'aria-pressed',
+                        String(show)
+                    );
+
+                    button.setAttribute(
+                        'aria-label',
+                        show ?
+                        'Sembunyikan password' :
+                        'Tampilkan password'
+                    );
+
+                });
+
             });
-        });
     </script>
 
     @stack('scripts')
