@@ -30,12 +30,6 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>
-                        <a class="dropdown-item" href="/profil">
-                            <i class="bi bi-person me-2"></i>Profil
-                        </a>
-                    </li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
                         @if (Route::has('logout'))
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
