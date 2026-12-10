@@ -1,105 +1,126 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review Usulan Keahlian</title>
-</head>
+@section('title', 'Review Usulan Keahlian')
 
-<body>
+@section('content')
+    <div class="m1-page">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <h5 class="mb-1 fw-semibold">
+                        <i class="bi bi-clipboard-check me-2"></i>
+                        Review Usulan Keahlian
+                    </h5>
 
-    <h1>Review Usulan Keahlian</h1>
+                    <p class="text-muted small mb-0">
+                        Tinjau usulan keahlian baru dari mahasiswa.
+                    </p>
+                </div>
 
-    <p>Daftar usulan keahlian yang menunggu persetujuan Admin.</p>
+                <a href="{{ route('skills.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i>
+                    Kembali
+                </a>
+            </div>
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Mahasiswa</th>
+                                <th>Nama Keahlian</th>
+                                <th>Kategori Teknis</th>
+                                <th>Alasan Pengajuan</th>
+                                <th>Status</th>
+                                <th style="min-width: 230px">Aksi</th>
+                            </tr>
+                        </thead>
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+                        <tbody>
+                            @forelse ($suggestions as $suggestion)
+                                <tr>
+                                    <td>
+                                        {{ $suggestions->firstItem() + $loop->index }}
+                                    </td>
 
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>No.</th>
-                <th>Mahasiswa</th>
-                <th>Nama Keahlian</th>
-                <th>Kategori Teknis</th>
-                <th>Alasan</th>
-                <th>Status</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
+                                    <td class="fw-semibold">
+                                        {{ $suggestion->nama_mahasiswa ?? '-' }}
+                                    </td>
 
-        <tbody>
-            @forelse ($suggestions as $suggestion)
-                <tr>
-                    <td>
-                        {{ $suggestions->firstItem() + $loop->index }}
-                    </td>
+                                    <td>{{ $suggestion->nama_skill }}</td>
 
-                    <td>{{ $suggestion->nama_mahasiswa }}</td>
+                                    <td>
+                                        <span class="badge text-bg-secondary">
+                                            {{ $suggestion->kategori_teknis }}
+                                        </span>
+                                    </td>
 
-                    <td>{{ $suggestion->nama_skill }}</td>
+                                    <td>
+                                        {{ $suggestion->alasan ?? '-' }}
+                                    </td>
 
-                    <td>{{ $suggestion->kategori_teknis }}</td>
+                                    <td>
+                                        <span class="badge text-bg-warning">
+                                            {{ $suggestion->status }}
+                                        </span>
+                                    </td>
 
-                    <td>{{ $suggestion->alasan ?? '-' }}</td>
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
 
-                    <td>{{ $suggestion->status }}</td>
+                                            {{-- APPROVE --}}
+                                            <form method="POST"
+                                                action="{{ route('admin.skill-suggestions.approve', $suggestion->id) }}"
+                                                onsubmit="return confirm('Setujui usulan keahlian ini?')">
+                                                @csrf
 
-                    <td>
-                        <!-- APPROVE -->
-                        <form method="POST" action="{{ route('admin.skill-suggestions.approve', $suggestion->id) }}"
-                            onsubmit="return confirm('Setujui usulan keahlian ini?')">
-                            @csrf
+                                                <button type="submit" class="btn btn-sm btn-primary w-100">
+                                                    <i class="bi bi-check-circle"></i>
+                                                    Approve
+                                                </button>
+                                            </form>
 
-                            <button type="submit">
-                                Approve
-                            </button>
-                        </form>
+                                            {{-- REJECT --}}
+                                            <form method="POST"
+                                                action="{{ route('admin.skill-suggestions.reject', $suggestion->id) }}"
+                                                onsubmit="return confirm('Tolak usulan keahlian ini?')">
+                                                @csrf
 
-                        <!-- REJECT -->
-                        <form method="POST" action="{{ route('admin.skill-suggestions.reject', $suggestion->id) }}"
-                            onsubmit="return confirm('Tolak usulan keahlian ini?')">
-                            @csrf
+                                                <label for="catatan_{{ $suggestion->id }}" class="form-label small">
+                                                    Catatan Admin (Opsional)
+                                                </label>
 
-                            <div>
-                                <label>Catatan Admin (Opsional)</label>
-                                <textarea name="catatan_admin"></textarea>
-                            </div>
+                                                <textarea id="catatan_{{ $suggestion->id }}" name="catatan_admin" rows="2" maxlength="1000"
+                                                    class="form-control form-control-sm mb-2" placeholder="Alasan penolakan..."></textarea>
 
-                            <button type="submit">
-                                Reject
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7">
-                        Tidak ada usulan keahlian yang menunggu persetujuan.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                                                <button type="submit" class="btn btn-sm btn-danger w-100">
+                                                    <i class="bi bi-x-circle"></i>
+                                                    Reject
+                                                </button>
+                                            </form>
 
-    {{ $suggestions->links() }}
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        <i class="bi bi-check-circle fs-3 d-block mb-2"></i>
+                                        Tidak ada usulan yang menunggu review.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-    <p>
-        <a href="{{ route('skills.index') }}">
-            Kembali ke Daftar Keahlian
-        </a>
-    </p>
-
-</body>
-
-</html>
+            @if ($suggestions->hasPages())
+                <div class="card-footer">
+                    {{ $suggestions->links('pagination::bootstrap-5') }}
+                </div>
+            @endif
+        </div>
+    @endsection

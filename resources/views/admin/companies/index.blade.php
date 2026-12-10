@@ -1,113 +1,89 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master Perusahaan</title>
-</head>
+@section('title', 'Master Perusahaan')
 
-<body>
+@section('content')
 
-    @php
-        $isAdmin = auth()->check() && auth()->user()->role?->nama_role === 'Admin';
-    @endphp
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Data Perusahaan</h5>
 
-    <h1>Daftar Perusahaan</h1>
+        <a href="{{ route('admin.companies.create') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg"></i> Tambah Perusahaan
+        </a>
+    </div>
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
-    @if (session('error'))
-        <p>{{ session('error') }}</p>
-    @endif
+    <div class="card-body">
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
 
-    @if ($isAdmin)
-        <p>
-            <a href="{{ route('admin.companies.create') }}">Tambah Perusahaan</a>
-        </p>
-    @endif
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Logo</th>
+                        <th>Nama Perusahaan</th>
+                        <th>Industri</th>
+                        <th>Kota</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
 
-    <p>Daftar perusahaan yang terdaftar pada platform.</p>
+                <tbody>
+                    @forelse ($companies as $company)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>
+                                @if ($company->logo)
+                                    <img src="{{ asset('storage/' . $company->logo) }}"
+                                         width="50" height="50"
+                                         class="rounded object-fit-contain">
+                                @else
+                                    -
+                                @endif
+                            </td>
+                            <td>{{ $company->nama_perusahaan }}</td>
+                            <td>{{ $company->industri }}</td>
+                            <td>{{ $company->lokasi_kota ?? '-' }}</td>
+                            <td>
+                                <span class="badge {{ $company->status_perusahaan === 'Active' ? 'bg-success' : 'bg-secondary' }}">
+                                    {{ $company->status_perusahaan }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ route('admin.companies.edit', $company->id) }}"
+                                   class="btn btn-warning btn-sm">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
 
-    <!-- FORM PENCARIAN -->
-    <form method="GET" action="{{ route('admin.companies.index') }}">
-        <input type="text" name="q" value="{{ $keyword }}" placeholder="Cari nama, industri, atau kota...">
-        <button type="submit">Cari</button>
-        <a href="{{ route('admin.companies.index') }}">Reset</a>
-    </form>
+                                <form action="{{ route('admin.companies.destroy', $company->id) }}"
+                                      method="POST" class="d-inline"
+                                      onsubmit="return confirm('Yakin ingin menghapus perusahaan ini?')">
+                                    @csrf
+                                    @method('DELETE')
 
-    <br>
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">
+                                Belum ada data perusahaan.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
-    <!-- TABEL PERUSAHAAN -->
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>No.</th>
-                <th>Logo</th>
-                <th>Nama Perusahaan</th>
-                <th>Industri</th>
-                <th>Kota</th>
-                <th>Website</th>
-                <th>Status</th>
-                <th>Jumlah HR</th>
-                @if ($isAdmin)
-                    <th>Aksi</th>
-                @endif
-            </tr>
-        </thead>
+        {{ $companies->links() }}
+    </div>
+</div>
 
-        <tbody>
-            @forelse ($companies as $company)
-                <tr>
-                    <td>{{ $companies->firstItem() + $loop->index }}</td>
-                    <td>
-                        @if ($company->logo)
-                            <img src="{{ asset('storage/' . $company->logo) }}" alt="Logo" width="50">
-                        @else
-                            -
-                        @endif
-                    </td>
-                    <td>{{ $company->nama_perusahaan }}</td>
-                    <td>{{ $company->industri }}</td>
-                    <td>{{ $company->lokasi_kota ?? '-' }}</td>
-                    <td>
-                        @if ($company->website)
-                            <a href="{{ $company->website }}" target="_blank" rel="noopener">
-                                {{ $company->website }}
-                            </a>
-                        @else
-                            -
-                        @endif
-                    </td>
-                    <td>{{ $company->status_perusahaan }}</td>
-                    <td>{{ $company->hr_profiles_count }}</td>
-
-                    @if ($isAdmin)
-                        <td>
-                            <a href="{{ route('admin.companies.edit', $company->id) }}">Edit</a>
-
-                            <form method="POST" action="{{ route('admin.companies.destroy', $company->id) }}"
-                                style="display:inline;"
-                                onsubmit="return confirm('Yakin ingin menghapus perusahaan ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit">Hapus</button>
-                            </form>
-                        </td>
-                    @endif
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="{{ $isAdmin ? 9 : 8 }}">Tidak ada perusahaan ditemukan.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-    <!-- PAGINATION -->
-    {{ $companies->links() }}
-
-</body>
-
-</html>
+@endsection

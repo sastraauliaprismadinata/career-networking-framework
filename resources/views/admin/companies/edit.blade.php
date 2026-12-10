@@ -1,26 +1,32 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Perusahaan</title>
-</head>
+@section('title', 'Edit Perusahaan')
 
-<body>
+@section('content')
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Edit Perusahaan</h5>
+    </div>
 
-    <h1>Edit Perusahaan</h1>
+    <div class="card-body">
+        <form action="{{ route('admin.companies.update', $company->id) }}"
+              method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
 
-    <form method="POST" action="{{ route('admin.companies.update', $company->id) }}" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
+            @include('admin.companies.form', ['company' => $company])
 
-        @include('admin.companies._form', ['company' => $company])
+            <hr>
 
-        <button type="submit">Perbarui</button>
-        <a href="{{ route('admin.companies.index') }}">Batal</a>
-    </form>
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ route('admin.companies.index') }}"
+                   class="btn btn-outline-secondary">Kembali</a>
 
-</body>
-
-</html>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection

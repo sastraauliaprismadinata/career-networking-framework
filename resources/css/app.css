@@ -1,12 +1,6 @@
-@import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@import "tailwindcss";
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-}
 /* UNAIR Talent IT - palet sage green di atas AdminLTE 4 */
 
 :root {
@@ -136,6 +130,30 @@ body {
     --bs-btn-active-bg: var(--sage-900);
     --bs-btn-active-color: #fff;
 }
+.btn-warning {
+    --bs-btn-bg: var(--sage-300);
+    --bs-btn-border-color: var(--sage-300);
+    --bs-btn-color: var(--sage-900);
+    --bs-btn-hover-bg: var(--sage-500);
+    --bs-btn-hover-border-color: var(--sage-500);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--sage-900);
+    --bs-btn-active-border-color: var(--sage-900);
+    --bs-btn-active-color: #fff;
+    --bs-btn-disabled-bg: var(--sage-100);
+    --bs-btn-disabled-border-color: var(--sage-100);
+    --bs-btn-focus-shadow-rgb: 168, 184, 160;
+}
+.btn-outline-warning {
+    --bs-btn-color: var(--sage-500);
+    --bs-btn-border-color: var(--sage-300);
+    --bs-btn-hover-bg: var(--sage-300);
+    --bs-btn-hover-border-color: var(--sage-300);
+    --bs-btn-hover-color: var(--sage-900);
+    --bs-btn-active-bg: var(--sage-500);
+    --bs-btn-active-border-color: var(--sage-500);
+    --bs-btn-active-color: #fff;
+}
 
 /* ===== Form & link ===== */
 .form-control:focus,
@@ -154,7 +172,7 @@ a:hover {
     color: var(--sage-900);
 }
 
-/* Pagination */
+/* ===== Pagination ===== */
 .page-link {
     color: var(--sage-500);
 }
@@ -163,3 +181,495 @@ a:hover {
     border-color: var(--sage-500);
     color: #fff;
 }
+
+
+/* =========================================================
+   M1 - MASTER KEAHLIAN
+   Penyesuaian warna mengikuti tema Sage Green UNAIR Talent IT
+   ========================================================= */
+
+/* ===== CARD M1 ===== */
+
+.m1-page .card {
+    background-color: #fff;
+    color: var(--sage-900);
+    border: 1px solid var(--sage-100);
+    border-radius: 8px;
+}
+
+.m1-page .card-header {
+    background-color: var(--sage-50);
+    color: var(--sage-900);
+    border-bottom: 1px solid var(--sage-100);
+    padding: 16px;
+}
+
+.m1-page .card-body {
+    background-color: #fff;
+    color: var(--sage-900);
+}
+
+.m1-page .card-footer {
+    background-color: #fff;
+    border-top: 1px solid var(--sage-100);
+}
+
+/* ===== JUDUL DAN TEKS ===== */
+
+.m1-page h5,
+.m1-page h6 {
+    color: var(--sage-900);
+}
+
+.m1-page .text-muted,
+.m1-page .form-text,
+.m1-page .card-header small,
+.m1-page .card-header p {
+    color: #637267 !important;
+}
+
+/* ===== LABEL FORM ===== */
+
+.m1-page .form-label,
+.m1-page label {
+    color: var(--sage-900) !important;
+    font-weight: 600;
+}
+
+/* ===== INPUT, SELECT, TEXTAREA ===== */
+
+.m1-page .form-control,
+.m1-page .form-select {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border: 1px solid var(--sage-300) !important;
+    border-radius: 6px;
+}
+
+.m1-page .form-control::placeholder {
+    color: #7B897C !important;
+    opacity: 1;
+}
+
+.m1-page .form-control:focus,
+.m1-page .form-select:focus {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border-color: var(--sage-500) !important;
+    box-shadow: 0 0 0 .2rem rgba(108, 122, 101, .18) !important;
+}
+
+.m1-page .form-control.is-invalid {
+    border-color: #B65C55 !important;
+}
+
+.m1-page .invalid-feedback {
+    color: #A74742;
+}
+
+/* ===== TABEL M1 ===== */
+
+.m1-page .table {
+    --bs-table-color: var(--sage-900);
+    --bs-table-bg: #fff;
+    --bs-table-border-color: #D8E2D0;
+    --bs-table-striped-color: var(--sage-900);
+    --bs-table-striped-bg: #F3F6F1;
+    --bs-table-hover-color: var(--sage-900);
+    --bs-table-hover-bg: #E8EEE4;
+
+    color: var(--sage-900) !important;
+    border-color: var(--sage-100);
+}
+
+/* Header tabel */
+.m1-page .table thead th {
+    background-color: var(--sage-100) !important;
+    color: var(--sage-900) !important;
+    border-bottom: 1px solid var(--sage-300) !important;
+    box-shadow: none !important;
+    font-weight: 700;
+    padding: 12px;
+}
+
+/* Baris tabel */
+.m1-page .table tbody td {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border-color: #E3E9DF !important;
+    box-shadow: none !important;
+    padding: 12px;
+}
+
+/* Baris selang-seling */
+.m1-page .table tbody tr:nth-child(even) td {
+    background-color: #F3F6F1 !important;
+}
+
+/* Hover */
+.m1-page .table tbody tr:hover td {
+    background-color: #E8EEE4 !important;
+}
+
+/* ===== BADGE KATEGORI ===== */
+
+.m1-page .badge.text-bg-secondary {
+    background-color: #D8E2D0 !important;
+    color: var(--sage-900) !important;
+    border: 1px solid var(--sage-300);
+    font-weight: 600;
+}
+
+/* ===== BADGE STATUS ===== */
+
+/* Approved */
+.m1-page .badge.text-bg-success {
+    background-color: #DDEDE0 !important;
+    color: #28633D !important;
+    border: 1px solid #B5D5BC;
+}
+
+/* Pending */
+.m1-page .badge.text-bg-warning {
+    background-color: #FFF0CE !important;
+    color: #805B17 !important;
+    border: 1px solid #E8D49D;
+}
+
+/* Rejected */
+.m1-page .badge.text-bg-danger {
+    background-color: #F7DEDC !important;
+    color: #963F3A !important;
+    border: 1px solid #E7BBB7;
+}
+
+/* ===== TOMBOL EDIT ===== */
+
+.m1-page .btn-warning {
+    background-color: var(--sage-100);
+    border-color: var(--sage-300);
+    color: var(--sage-900);
+}
+
+.m1-page .btn-warning:hover {
+    background-color: var(--sage-300);
+    border-color: var(--sage-500);
+    color: var(--sage-900);
+}
+
+/* ===== TOMBOL HAPUS / REJECT ===== */
+
+.m1-page .btn-danger {
+    background-color: #AF5751;
+    border-color: #AF5751;
+    color: #fff;
+}
+
+.m1-page .btn-danger:hover {
+    background-color: #91433E;
+    border-color: #91433E;
+    color: #fff;
+}
+
+/* ===== TOMBOL KEMBALI / RESET ===== */
+
+.m1-page .btn-outline-secondary {
+    background-color: #fff;
+    border-color: var(--sage-300);
+    color: var(--sage-900);
+}
+
+.m1-page .btn-outline-secondary:hover {
+    background-color: var(--sage-100);
+    border-color: var(--sage-500);
+    color: var(--sage-900);
+}
+
+/* ===== PAGINATION M1 ===== */
+
+.m1-page .pagination .page-link {
+    background-color: #fff;
+    border-color: var(--sage-100);
+    color: var(--sage-500);
+}
+
+.m1-page .pagination .page-link:hover {
+    background-color: var(--sage-100);
+    color: var(--sage-900);
+}
+
+.m1-page .pagination .page-item.active .page-link {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+    color: #fff;
+}
+
+
+/* =====================================================
+   T1 - PERSETUJUAN AKUN HR
+   Mengikuti tema Sage Green UNAIR Talent IT
+   ===================================================== */
+
+/* CARD */
+
+.t1-page .card {
+    background-color: #fff;
+    color: var(--sage-900);
+    border: 1px solid var(--sage-100);
+    border-radius: 8px;
+}
+
+.t1-page .card-header {
+    background-color: var(--sage-50);
+    color: var(--sage-900);
+    border-bottom: 1px solid var(--sage-100);
+    padding: 16px;
+}
+
+.t1-page .card-body {
+    background-color: #fff;
+    color: var(--sage-900);
+}
+
+.t1-page .card-footer {
+    background-color: #fff;
+    border-top: 1px solid var(--sage-100);
+}
+
+.t1-page h5,
+.t1-page h6 {
+    color: var(--sage-900);
+}
+
+.t1-page .text-muted,
+.t1-page .card-header p,
+.t1-page .card-header small {
+    color: #637267 !important;
+}
+
+/* TABEL */
+
+.t1-page .table {
+    --bs-table-color: var(--sage-900);
+    --bs-table-bg: #fff;
+    --bs-table-border-color: var(--sage-100);
+    --bs-table-striped-bg: #F3F6F1;
+    --bs-table-striped-color: var(--sage-900);
+    --bs-table-hover-bg: #E8EEE4;
+    --bs-table-hover-color: var(--sage-900);
+
+    color: var(--sage-900) !important;
+}
+
+.t1-page .table thead th {
+    background-color: var(--sage-100) !important;
+    color: var(--sage-900) !important;
+    border-color: var(--sage-300) !important;
+    box-shadow: none !important;
+    font-weight: 700;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.t1-page .table tbody td {
+    background-color: #fff !important;
+    color: var(--sage-900) !important;
+    border-color: #E3E9DF !important;
+    box-shadow: none !important;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.t1-page .table tbody tr:nth-child(even) td {
+    background-color: #F3F6F1 !important;
+}
+
+.t1-page .table tbody tr:hover td {
+    background-color: #E8EEE4 !important;
+}
+
+/* BADGE */
+
+.t1-page .badge {
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+.t1-page .badge.text-bg-success {
+    background-color: #DDEDE0 !important;
+    color: #28633D !important;
+    border: 1px solid #B5D5BC;
+}
+
+.t1-page .badge.text-bg-secondary {
+    background-color: #E1E8DC !important;
+    color: #465849 !important;
+    border: 1px solid #C8D4C3;
+}
+
+.t1-page .badge.text-bg-warning {
+    background-color: #FFF0CE !important;
+    color: #805B17 !important;
+    border: 1px solid #E8D49D;
+}
+
+.t1-page .t1-count-badge {
+    background-color: var(--sage-100);
+    color: var(--sage-900);
+    border: 1px solid var(--sage-300);
+}
+
+.t1-page .t1-empty-icon {
+    color: var(--sage-500);
+}
+
+/* DETAIL INFORMASI HR / PERUSAHAAN */
+
+.t1-page .t1-detail-item {
+    display: grid;
+    grid-template-columns: minmax(120px, 38%) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 13px 0;
+    border-bottom: 1px solid #E7EDE4;
+}
+
+.t1-page .t1-detail-item:last-child {
+    border-bottom: none;
+}
+
+.t1-page .t1-detail-label {
+    color: #637267;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.t1-page .t1-detail-value {
+    color: var(--sage-900);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.t1-page .t1-long-text {
+    white-space: pre-line;
+    font-weight: 400;
+}
+
+.t1-page .t1-detail-value a {
+    color: var(--sage-500);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* KEPUTUSAN ADMIN */
+
+.t1-page .t1-decision-box {
+    background-color: #FAFCF9;
+    border: 1px solid var(--sage-100);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.t1-page .t1-verification-notice {
+    background-color: #FFF8E9;
+    color: #72541D;
+    border: 1px solid #EBD9AF;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.t1-page .t1-verification-notice strong,
+.t1-page .t1-verification-notice p {
+    color: #72541D;
+}
+
+.t1-page .form-check-label {
+    color: var(--sage-900);
+    font-size: 13px;
+}
+
+.t1-page .form-check-input {
+    border-color: var(--sage-300);
+}
+
+.t1-page .form-check-input:checked {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+}
+
+/* TOMBOL */
+
+.t1-page .btn-primary {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+    color: #fff;
+}
+
+.t1-page .btn-primary:hover {
+    background-color: var(--sage-900);
+    border-color: var(--sage-900);
+    color: #fff;
+}
+
+.t1-page .btn-outline-primary {
+    color: var(--sage-500);
+    border-color: var(--sage-500);
+}
+
+.t1-page .btn-outline-primary:hover {
+    background-color: var(--sage-500);
+    color: #fff;
+}
+
+.t1-page .btn-outline-secondary {
+    background-color: #fff;
+    color: var(--sage-900);
+    border-color: var(--sage-300);
+}
+
+.t1-page .btn-outline-secondary:hover {
+    background-color: var(--sage-100);
+    color: var(--sage-900);
+}
+
+.t1-page .btn-danger {
+    background-color: #AF5751;
+    border-color: #AF5751;
+    color: #fff;
+}
+
+.t1-page .btn-danger:hover {
+    background-color: #91433E;
+    border-color: #91433E;
+    color: #fff;
+}
+
+/* PAGINATION */
+
+.t1-page .pagination .page-link {
+    background-color: #fff;
+    color: var(--sage-500);
+    border-color: var(--sage-100);
+}
+
+.t1-page .pagination .page-item.active .page-link {
+    background-color: var(--sage-500);
+    border-color: var(--sage-500);
+    color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+    .t1-page .t1-detail-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .t1-page .t1-decision-box {
+        padding: 15px;
+    }
+}
+>>>>>>> e8ab8849c0caddebc1c256918f7831c617c1c88a

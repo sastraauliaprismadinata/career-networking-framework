@@ -1,25 +1,31 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Perusahaan</title>
-</head>
+@section('title', 'Tambah Perusahaan')
 
-<body>
+@section('content')
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Tambah Perusahaan</h5>
+    </div>
 
-    <h1>Tambah Perusahaan</h1>
+    <div class="card-body">
+        <form action="{{ route('admin.companies.store') }}"
+              method="POST" enctype="multipart/form-data">
+            @csrf
 
-    <form method="POST" action="{{ route('admin.companies.store') }}" enctype="multipart/form-data">
-        @csrf
+            @include('admin.companies.form', ['company' => null])
 
-        @include('admin.companies._form', ['company' => null])
+            <hr>
 
-        <button type="submit">Simpan</button>
-        <a href="{{ route('admin.companies.index') }}">Batal</a>
-    </form>
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ route('admin.companies.index') }}"
+                   class="btn btn-outline-secondary">Kembali</a>
 
-</body>
-
-</html>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Simpan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
