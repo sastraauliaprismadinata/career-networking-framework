@@ -406,4 +406,3 @@ tests/
 └── TestCase.php
 
 ```
-
