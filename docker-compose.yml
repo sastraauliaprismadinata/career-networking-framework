@@ -8,18 +8,18 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: db
       DB_PORT: 5432
-      DB_DATABASE: career_networking
+      DB_DATABASE: uasppl
       DB_USERNAME: postgres
-      DB_PASSWORD: admin12345
+      DB_PASSWORD: 1111
     depends_on:
       - db
 
   db:
     image: postgres:18
     environment:
-      POSTGRES_DB: career_networking
+      POSTGRES_DB: uasppl
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: admin12345
+      POSTGRES_PASSWORD: 1111
     ports:
       - "5433:5432"
     volumes:

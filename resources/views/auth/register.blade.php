@@ -172,24 +172,48 @@
             {{-- DATA STUDENT --}}
             {{-- ======================================= --}}
 
-            <section id="student-fields" class="auth-form-section">
+           <section id="student-fields" class="auth-form-section">
 
-                <h3>Data Mahasiswa</h3>
+    <h3>Data Mahasiswa</h3>
 
-                <div class="auth-form-group">
+    <div class="auth-form-group">
+        <label for="angkatan">
+            Tahun Angkatan
+            <span class="required">*</span>
+        </label>
 
-                    <label for="angkatan">
-                        Tahun Angkatan
-                        <span class="required">*</span>
-                    </label>
+        <input type="number" id="angkatan" name="angkatan"
+            class="auth-input @error('angkatan') is-invalid @enderror"
+            value="{{ old('angkatan') }}"
+            min="2000" max="{{ date('Y') }}" placeholder="Contoh: 2024">
+    </div>
 
-                    <input type="number" id="angkatan" name="angkatan"
-                        class="auth-input @error('angkatan') is-invalid @enderror" value="{{ old('angkatan') }}"
-                        min="2000" max="{{ date('Y') }}" placeholder="Contoh: 2024">
+    <div class="auth-form-group">
+        <label for="bio">Bio</label>
 
-                </div>
+        <textarea id="bio" name="bio" rows="3" maxlength="500"
+            class="auth-input auth-textarea @error('bio') is-invalid @enderror"
+            placeholder="Contoh: Mahasiswa IT yang tertarik pada pengembangan web.">{{ old('bio') }}</textarea>
+    </div>
 
-            </section>
+    <div class="auth-form-group">
+        <label for="is_available">
+            Open to Opportunities?
+            <span class="required">*</span>
+        </label>
+
+        <select id="is_available" name="is_available"
+            class="auth-input auth-select @error('is_available') is-invalid @enderror">
+            <option value="1" @selected(old('is_available') === '1')>
+                Ya, saya terbuka untuk peluang magang/kerja
+            </option>
+            <option value="0" @selected(old('is_available', '0') === '0')>
+                Belum, saya sedang tidak mencari
+            </option>
+        </select>
+    </div>
+
+</section>
 
             {{-- ======================================= --}}
             {{-- DATA HR --}}

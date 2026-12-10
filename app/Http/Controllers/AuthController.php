@@ -133,14 +133,19 @@ class AuthController extends Controller
         ];
 
         // 2. Validasi tambahan untuk Student
-        if ($request->input('role') === 'Student') {
-            $rules['angkatan'] = [
-                'required',
-                'integer',
-                'min:2000',
-                'max:' . date('Y'),
-            ];
-        }
+       // 2. Validasi tambahan untuk Student
+if ($request->input('role') === 'Student') {
+    $rules['angkatan'] = [
+        'required',
+        'integer',
+        'min:2000',
+        'max:' . date('Y'),
+    ];
+
+    $rules['bio'] = ['nullable', 'string', 'max:500'];
+
+    $rules['is_available'] = ['required', 'boolean'];
+}
 
         // 3. Validasi tambahan untuk HR
         if ($request->input('role') === 'HR') {
@@ -304,14 +309,14 @@ class AuthController extends Controller
                 ]);
             } else {
 
-                DB::table('student_profiles')->insert([
-                    'user_id' => $user->id,
-                    'angkatan' => $data['angkatan'],
-                    'bio' => null,
-                    'is_available' => false,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
+               DB::table('student_profiles')->insert([
+    'user_id' => $user->id,
+    'angkatan' => $data['angkatan'],
+    'bio' => $data['bio'] ?? null,
+    'is_available' => (bool) $data['is_available'],
+    'created_at' => now(),
+    'updated_at' => now(),
+]);
             }
         });
 
