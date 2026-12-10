@@ -1,6 +1,8 @@
 services:
   app:
     build: .
+    ports:
+      - "8000:8000"
     environment:
       DB_CONNECTION: pgsql
       DB_HOST: db
